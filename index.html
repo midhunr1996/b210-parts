@@ -5,30 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>USRP B210 parts list (AliExpress, Germany)</title>
 <style>
-  :root { --ink:#1d2433; --muted:#5b6475; --line:#dde2ea; --bg:#f6f7f9; --card:#fff; --accent:#1f5fa8; --warn:#9a5b00; --warnbg:#fff6e5; }
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#dde2ea; --bg:#f6f7f9; --card:#fff; --accent:#1f5fa8; --warn:#9a5b00; --warnbg:#fff6e5; --ok:#1d6b3a; }
   * { box-sizing:border-box; }
   body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
-  main { max-width:1080px; margin:0 auto; padding:24px 16px 48px; }
+  main { max-width:1180px; margin:0 auto; padding:24px 16px 48px; }
   h1 { font-size:1.7rem; margin:0 0 4px; }
-  h2 { font-size:1.25rem; margin:32px 0 8px; }
+  h2 { font-size:1.25rem; margin:32px 0 6px; }
+  h2 + p { margin:0 0 10px; color:var(--muted); }
   p.lead { color:var(--muted); margin:0 0 16px; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:12px 0; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
-  .stat b { display:block; font-size:1.6rem; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+  .stat b { display:block; font-size:1.55rem; }
   .stat span { color:var(--muted); font-size:.9rem; }
-  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:.94rem; }
+  .stat.main { border-color:var(--accent); }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:.93rem; }
   th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
   th { background:#eef1f5; font-weight:600; }
   td.num, th.num { text-align:right; white-space:nowrap; }
+  td.var { font-weight:600; color:var(--ok); }
   tr.total td { font-weight:700; background:#f3f6fa; }
-  .pick { color:var(--muted); font-size:.85rem; }
+  .note { color:var(--muted); font-size:.85rem; }
   a { color:var(--accent); }
   .warn { background:var(--warnbg); border-color:#f0d7a8; }
-  .warn h3 { color:var(--warn); margin:0 0 6px; font-size:1rem; }
+  .warn h3 { color:var(--warn); }
+  h3 { margin:0 0 6px; font-size:1rem; }
   ul, ol { margin:6px 0; padding-left:20px; }
-  .tag { display:inline-block; font-size:.75rem; padding:1px 7px; border-radius:99px; background:#eee; color:#555; margin-left:4px; }
+  code { background:#eef1f5; padding:1px 5px; border-radius:4px; }
+  .chain { font-family:ui-monospace,Consolas,monospace; font-size:.88rem; background:#f3f6fa; padding:10px 12px; border-radius:8px; overflow-x:auto; white-space:pre; }
   footer { color:var(--muted); font-size:.85rem; margin-top:32px; }
-  @media (max-width:720px) { .why { display:none; } table { display:block; overflow-x:auto; } th, td { padding:8px 6px; } }
+  @media (max-width:760px) { .why { display:none; } table { display:block; overflow-x:auto; } th, td { padding:8px 6px; } }
   @media print { body { background:#fff; } .card, table { border-color:#bbb; } a { color:#000; } }
 </style>
 </head>
@@ -36,125 +41,157 @@
 <main>
 
 <h1>USRP B210 parts list</h1>
-<p class="lead">What to buy on AliExpress (Germany) to run a bare Ettus USRP B210 board as a receive-only interference detector on 433 MHz, 868 MHz and 2.4 GHz. Prices checked on de.aliexpress.com on 4 December 2026, including German VAT.</p>
+<p class="lead">Exact AliExpress parts (Germany) for a bare Ettus USRP B210 board, used as a receive-only interference detector with direction finding on 433 MHz, 868 MHz and 2.4 GHz. Every listing below was opened on de.aliexpress.com on 4 December 2026, and the green column gives the exact variant to select. Prices include German VAT.</p>
 
 <div class="grid">
-  <div class="card stat"><b>≈ €19</b><span>A. To switch on and receive</span></div>
-  <div class="card stat"><b>≈ €34</b><span>B. Test signal sources</span></div>
-  <div class="card stat"><b>≈ €17</b><span>C. Direction finding</span></div>
-  <div class="card stat"><b>≈ €70</b><span>A + B + C (before variant surcharges)</span></div>
+  <div class="card stat"><b>≈ €18</b><span>A. Power, USB, antennas</span></div>
+  <div class="card stat"><b>≈ €37</b><span>B. Test signal sources</span></div>
+  <div class="card stat"><b>≈ €21</b><span>C. Direction finding</span></div>
+  <div class="card stat"><b>≈ €108</b><span>D. Thesis test bench</span></div>
+  <div class="card stat main"><b>≈ €184</b><span>A + B + C + D</span></div>
 </div>
 
-<h2>The board</h2>
+<h2>The board and what it needs</h2>
 <div class="card">
-  From the photos, this is a <b>genuine full-size Ettus USRP B210</b>, not a B200mini or a clone:
-  <ul>
-    <li>Four SMA ports: RF A TX/RX, RF A RX2, RF B RX2, RF B TX/RX, so <b>two coherent receive channels</b>.</li>
-    <li>Xilinx Spartan-6 <b>XC6SLX150</b> FPGA, the B210 part.</li>
-    <li>Ports on the bottom edge: GPS ANT, 10 MHz, PPS, <b>USB 3.0 Type-B</b> (blue) and a <b>DC barrel jack</b> (6 V, 3 A per the Ettus manual).</li>
-    <li><b>No GPSDO module fitted</b> (empty socket), <b>no case</b>, <b>no power supply</b>, <b>no USB cable</b>.</li>
-    <li>J504 GPIO header present. It can control the optional 8-way antenna switch.</li>
-  </ul>
-  Ettus says USB 3.0 bus power is enough in most cases, but recommends <b>external power when you use both channels</b>. Direction finding uses both channels, so buy the power supply.
+  The photos show a <b>genuine full-size Ettus USRP B210</b> (Spartan-6 XC6SLX150, four SMA ports, two coherent RX channels). No GPSDO, no case, no power supply, no USB cable.
+  <table style="margin-top:10px">
+    <thead><tr><th>B210 connector</th><th>Exact type</th><th>What fits</th></tr></thead>
+    <tbody>
+      <tr><td>RF A/B TX/RX, RF A/B RX2</td><td>SMA <b>female</b> (jack)</td><td>SMA <b>male</b> plug with centre pin. Not RP-SMA.</td></tr>
+      <tr><td>USB</td><td>USB 3.0 <b>Type-B</b> (blue, square with top bump)</td><td>USB 3.0 A to B cable. Not micro-B, not USB 2.0.</td></tr>
+      <tr><td>Power (J601)</td><td>DC barrel, 6 V, 3 A; <b>5.5 × 2.1 mm</b>, centre positive</td><td>6 V 3 A supply with a 5.5 × 2.1 plug, or the 5.5 × 2.5 supply below plus the adapter.</td></tr>
+      <tr><td>10 MHz, PPS</td><td>SMA female</td><td>Only for an external GPSDO (optional).</td></tr>
+      <tr><td>J504 GPIO header</td><td>3.3 V pin header</td><td>Control of the optional 8-way antenna switch.</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Ettus gives J601 as 6 V, 3 A. The 5.5 × 2.1 size comes from an Ettus engineer's answer on the USRP mailing list (some third-party adapters claim 5.5 × 2.5). The power solution below works for both sizes.</p>
 </div>
 
-<h2>A. Needed to switch on and receive</h2>
+<h2>A. Power, USB and antennas</h2>
+<p>Needed to switch the board on and receive.</p>
 <table>
-<thead><tr><th>Part</th><th class="why">Why</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Line</th><th>Link</th></tr></thead>
+<thead><tr><th>Part</th><th>Order exactly this variant</th><th class="why">Why</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Line</th><th>Link</th></tr></thead>
 <tbody>
-<tr><td>USB 3.0 cable, Type-A to <b>Type-B</b> (Vention)<div class="pick">Choose the <b>USB 3.0</b> variant, 1 m. A micro-B cable does not fit.</div></td><td class="why">Connects the B210 to the laptop. USB 2.0 is too slow for two channels.</td><td class="num">1</td><td class="num">€2.29</td><td class="num">€2.29</td><td><a href="https://de.aliexpress.com/item/1005002170468196.html">Vention</a> · <a href="https://de.aliexpress.com/item/1005005608438947.html">alt.</a></td></tr>
-<tr><td>Power supply 6 V 3 A, EU plug, 5.5 × 2.5 mm, centre positive<div class="pick">Choose: EU, 6 V, 3 A. The displayed price is for the cheapest variant.</div></td><td class="why">Stable power when both channels run.</td><td class="num">1</td><td class="num">from €2.39</td><td class="num">€2.39</td><td><a href="https://de.aliexpress.com/item/1005005815301733.html">10,000+ sold</a> · <a href="https://de.aliexpress.com/item/1005004006425812.html">6 V 5 A alt.</a></td></tr>
-<tr><td>SMA 50 Ω terminators, 2 W, 6 GHz (2-pack)</td><td class="why">Close both TX/RX ports, so the board cannot transmit.</td><td class="num">1</td><td class="num">€1.99</td><td class="num">€1.99</td><td><a href="https://de.aliexpress.com/item/1005009195250750.html">1,000+ sold</a></td></tr>
-<tr><td>M3 nylon standoff set</td><td class="why">Lifts the bare board off the table. Protects the bottom side from shorts.</td><td class="num">1</td><td class="num">€3.59</td><td class="num">€3.59</td><td><a href="https://de.aliexpress.com/item/32964196843.html">link</a></td></tr>
-<tr><td>2.4 GHz antenna 3 dBi, <b>SMA male</b><div class="pick">Choose the "SMA male" variant, not RP-SMA.</div></td><td class="why">Wi-Fi, Bluetooth, microwave oven.</td><td class="num">2</td><td class="num">€1.69</td><td class="num">€3.38</td><td><a href="https://de.aliexpress.com/item/1005001354946270.html">900+ sold</a></td></tr>
-<tr><td>868 MHz antenna 3 dBi, SMA male (2-pack)</td><td class="why">LoRa and the continuous carrier.</td><td class="num">1</td><td class="num">€1.39</td><td class="num">€1.39</td><td><a href="https://de.aliexpress.com/item/1005007354656390.html">1,000+ sold</a></td></tr>
-<tr><td>433 MHz antenna 3 dBi, SMA male (2-pack)</td><td class="why">Remote-control bursts.</td><td class="num">1</td><td class="num">€1.29</td><td class="num">€1.29</td><td><a href="https://de.aliexpress.com/item/1005007341406994.html">493 sold</a></td></tr>
-<tr><td>RG316 cable, SMA male to SMA male, <b>30 cm</b><div class="pick">Buy both in one order, so they are from the same batch and the same length.</div></td><td class="why">Equal cables give both channels the same delay.</td><td class="num">2</td><td class="num">€1.39</td><td class="num">€2.78</td><td><a href="https://de.aliexpress.com/item/1005002703888649.html">404 sold</a></td></tr>
-<tr class="total"><td colspan="4">Subtotal A</td><td class="num">≈ €19</td><td></td></tr>
+<tr><td>Vention USB 3.0 cable, A to B</td><td class="var">Color: USB3.0 Schwarz · Length: 1m</td><td class="why">B210 to laptop. Do not pick "Verbessertes Schwarz-Blau" unless it says USB 3.0.</td><td class="num">1</td><td class="num">from €2.29</td><td class="num">€2.29</td><td><a href="https://de.aliexpress.com/item/1005002170468196.html">Vention</a> · <a href="https://de.aliexpress.com/item/1005005608438947.html">alt. SAMZHE</a> (pick "Black USB 3.0")</td></tr>
+<tr><td>Power supply 6 V 3 A, plug 5.5 × 2.5 mm (seller states centre positive)</td><td class="var">Steckertyp: EU · Ausgangsspannung: 6V · Ausgangsstrom: 3A</td><td class="why">External power for two-channel use.</td><td class="num">1</td><td class="num">from €2.39</td><td class="num">€2.39</td><td><a href="https://de.aliexpress.com/item/1005005815301733.html">10,000+ sold</a></td></tr>
+<tr><td>DC adapter: 5.5 × 2.5 female → <b>5.5 × 2.1 male</b></td><td class="var">Color: 5.5x2.1 to 5.5x2.5</td><td class="why">Turns the supply's 2.5 mm plug into the B210's 2.1 mm plug.</td><td class="num">1</td><td class="num">€0.39</td><td class="num">€0.39</td><td><a href="https://de.aliexpress.com/item/1005004609430055.html">link</a></td></tr>
+<tr><td>SMA 50 Ω terminator, 2 W, 6 GHz (2-pack)</td><td class="var">2PCS</td><td class="why">Close both TX/RX ports. The board then cannot transmit.</td><td class="num">1</td><td class="num">€1.99</td><td class="num">€1.99</td><td><a href="https://de.aliexpress.com/item/1005009195250750.html">1,000+ sold</a></td></tr>
+<tr><td>M3 nylon standoff set</td><td class="var">any set with M3 male-female</td><td class="why">Lifts the bare board. Protects the bottom from shorts.</td><td class="num">1</td><td class="num">€3.59</td><td class="num">€3.59</td><td><a href="https://de.aliexpress.com/item/32964196843.html">314 sold</a></td></tr>
+<tr><td>2.4 GHz rubber antenna 3 dBi (2-pack)</td><td class="var">Color: B needle (= SMA male, pin)</td><td class="why">Wi-Fi, Bluetooth, microwave oven. "A hole" is RP-SMA: do not take it.</td><td class="num">1</td><td class="num">€1.79</td><td class="num">€1.79</td><td><a href="https://de.aliexpress.com/item/1005006140909157.html">link</a></td></tr>
+<tr><td>868 MHz antenna 3 dBi, SMA male (2-pack)</td><td class="var">Color: GSM Spring antenna</td><td class="why">LoRa, continuous carrier.</td><td class="num">1</td><td class="num">€1.39</td><td class="num">€1.39</td><td><a href="https://de.aliexpress.com/item/1005007354656390.html">1,000+ sold</a></td></tr>
+<tr><td>433 MHz antenna 3 dBi, SMA-J male (2-pack)</td><td class="var">Color: Spring antenna</td><td class="why">Remote-control bursts.</td><td class="num">1</td><td class="num">€1.29</td><td class="num">€1.29</td><td><a href="https://de.aliexpress.com/item/1005007341406994.html">500+ sold</a></td></tr>
+<tr><td>RG316 cable, SMA-J male to SMA-J male</td><td class="var">Color: 30CM</td><td class="why">Bar to B210. Order both together so they have the same length.</td><td class="num">2</td><td class="num">from €1.25</td><td class="num">€2.50</td><td><a href="https://de.aliexpress.com/item/1005002703888649.html">404 sold</a></td></tr>
+<tr class="total"><td colspan="5">Subtotal A</td><td class="num">≈ €18</td><td></td></tr>
 </tbody>
 </table>
+<div class="chain">Wall socket → 6 V 3 A supply (5.5×2.5 plug) → adapter (5.5×2.1 plug) → B210 J601
+Antenna (SMA male) → bulkhead on bar → RG316 30 cm (SMA male) → B210 RX2 A / RX2 B
+Terminators → B210 TX/RX A and TX/RX B</div>
 
 <h2>B. Test signal sources</h2>
+<p>The four signal types of the task sheet, from legal low-power devices.</p>
 <table>
-<thead><tr><th>Part</th><th class="why">Why</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Line</th><th>Link</th></tr></thead>
+<thead><tr><th>Part</th><th>Order exactly this variant</th><th class="why">Why</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Line</th><th>Link</th></tr></thead>
 <tbody>
-<tr><td>ESP32 DevKit V1 (USB-C)</td><td class="why">One sends Wi-Fi and Bluetooth as the test signal. One is the 2.4 GHz calibration beacon.</td><td class="num">2</td><td class="num">€2.45</td><td class="num">€4.90</td><td><a href="https://de.aliexpress.com/item/1005009638993873.html">900+ sold</a></td></tr>
-<tr><td>Heltec WiFi LoRa 32 V3<div class="pick">Choose the <b>863 to 928 MHz</b> version (868 MHz in Europe).</div></td><td class="why">LoRa sweeps and a continuous carrier. Also the 868 MHz beacon.</td><td class="num">1</td><td class="num">€25.59</td><td class="num">€25.59</td><td><a href="https://de.aliexpress.com/item/1005006902338879.html">700+ sold</a></td></tr>
-<tr><td>433 MHz 4-button remote with receiver</td><td class="why">Short bursts. Also the 433 MHz beacon.</td><td class="num">1</td><td class="num">€3.79</td><td class="num">€3.79</td><td><a href="https://de.aliexpress.com/item/4000333583334.html">429 sold</a></td></tr>
-<tr class="total"><td colspan="4">Subtotal B</td><td class="num">≈ €34</td><td></td></tr>
+<tr><td>ESP32 DevKitC with <b>WROOM-32U</b> (external antenna socket)</td><td class="var">Farbe: 32U Type-C</td><td class="why">Wi-Fi / Bluetooth test signal and 2.4 GHz beacon. The 32U has a U.FL socket, so it can feed a cable for conducted tests or an SMA antenna.</td><td class="num">2</td><td class="num">from €3.89</td><td class="num">€7.78</td><td><a href="https://de.aliexpress.com/item/1005008949552110.html">3,000+ sold</a></td></tr>
+<tr><td>Heltec WiFi LoRa 32 V3</td><td class="var">Farbe: V3 863-928 Spring</td><td class="why">LoRa sweeps and continuous carrier at 868 MHz. Also the 868 MHz beacon. Do not take the "433-510" variants.</td><td class="num">1</td><td class="num">€25.59</td><td class="num">€25.59</td><td><a href="https://de.aliexpress.com/item/1005006902338879.html">700+ sold</a></td></tr>
+<tr><td>433 MHz 4-button remote with receiver</td><td class="var">4CH set</td><td class="why">Short bursts. Also the 433 MHz beacon.</td><td class="num">1</td><td class="num">€3.79</td><td class="num">€3.79</td><td><a href="https://de.aliexpress.com/item/4000333583334.html">429 sold</a></td></tr>
+<tr class="total"><td colspan="5">Subtotal B</td><td class="num">≈ €37</td><td></td></tr>
 </tbody>
 </table>
-<p class="pick">A household microwave oven is the wideband interference source. Do not open or modify it. Jammers are illegal in Germany.</p>
+<p class="note">Broadband interference: a household microwave oven (not modified). Jammers are illegal in Germany.</p>
 
 <h2>C. Direction finding</h2>
+<p>Two-antenna bar with half-wavelength spacing, plus the IMU for map direction.</p>
 <table>
-<thead><tr><th>Part</th><th class="why">Why</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Line</th><th>Link</th></tr></thead>
+<thead><tr><th>Part</th><th>Order exactly this variant</th><th class="why">Why</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Line</th><th>Link</th></tr></thead>
 <tbody>
-<tr><td>2020 aluminium profile, <b>500 mm</b></td><td class="why">The antenna bar. The holders slide to 34.5 cm (433 MHz), 17.3 cm (868 MHz) or 6.1 cm (2.44 GHz).</td><td class="num">1</td><td class="num">€3.99</td><td class="num">€3.99</td><td><a href="https://de.aliexpress.com/item/1005002645411058.html">333 sold</a></td></tr>
-<tr><td>SMA female to female adapter, straight<div class="pick">Choose the bulkhead type with nut, so it can be fixed through a hole.</div></td><td class="why">Holds each antenna on the bar. The 30 cm cable connects underneath.</td><td class="num">2</td><td class="num">€1.39</td><td class="num">€2.78</td><td><a href="https://de.aliexpress.com/item/1005006975781169.html">474 sold</a></td></tr>
-<tr><td>BNO055 9-axis IMU (accelerometer, gyroscope, compass)</td><td class="why">Heading and tilt of the bar. Turns the measured angle into a map direction.</td><td class="num">1</td><td class="num">€9.79</td><td class="num">€9.79</td><td><a href="https://de.aliexpress.com/item/1005010509774467.html">220 sold</a></td></tr>
-<tr class="total"><td colspan="4">Subtotal C</td><td class="num">≈ €17</td><td></td></tr>
+<tr><td>2020 aluminium profile</td><td class="var">Führungsgröße: 500MM · Farbe: 1PCS 2020</td><td class="why">The bar. Holders slide to 34.5 cm (433), 17.3 cm (868) or 6.1 cm (2.44 GHz).</td><td class="num">1</td><td class="num">€3.99</td><td class="num">€3.99</td><td><a href="https://de.aliexpress.com/item/1005002645411058.html">333 sold</a></td></tr>
+<tr><td>SMA female–female <b>bulkhead</b> (panel mount, with nut)</td><td class="var">single variant</td><td class="why">Fixes each antenna through a hole in a small bracket on the bar.</td><td class="num">2</td><td class="num">€0.96</td><td class="num">€1.92</td><td><a href="https://de.aliexpress.com/item/1005008160115152.html">416 sold</a></td></tr>
+<tr><td>GY-BNO055 9-axis IMU</td><td class="var">1 piece</td><td class="why">Heading and tilt of the bar (accelerometer, gyroscope, compass).</td><td class="num">1</td><td class="num">€9.79</td><td class="num">€9.79</td><td><a href="https://de.aliexpress.com/item/1005010509774467.html">220 sold</a></td></tr>
+<tr><td>Dupont jumper wires, 120 pcs</td><td class="var">M-M, M-F, F-F mix</td><td class="why">Wires the IMU (and the optional switch) to the ESP32.</td><td class="num">1</td><td class="num">€5.29</td><td class="num">€5.29</td><td><a href="https://de.aliexpress.com/item/1005006761133489.html">link</a></td></tr>
+<tr class="total"><td colspan="5">Subtotal C</td><td class="num">≈ €21</td><td></td></tr>
 </tbody>
 </table>
-<p class="pick">Also needed, but cheaper locally than on AliExpress: a small camera tripod with a 1/4-inch screw, M5 T-nuts and screws, a power bank, and a measuring tape.</p>
 
-<h2>D. Optional</h2>
+<h2>D. Thesis test bench and measurement</h2>
+<p>These parts make the performance tests repeatable: sensitivity, detection and false-alarm rate, absolute power, and channel calibration by cable.</p>
 <table>
-<thead><tr><th>Part</th><th class="why">Why</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Line</th><th>Link</th></tr></thead>
+<thead><tr><th>Part</th><th>Order exactly this variant</th><th class="why">Why it matters for the thesis</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Line</th><th>Link</th></tr></thead>
 <tbody>
-<tr><td>HMC253 8-way RF switch module, DC to 2.5 GHz <span class="tag">360°</span></td><td class="why">"Musical chairs": one fixed reference antenna, eight antennas on a circle, full 360° direction.</td><td class="num">1</td><td class="num">€15.59</td><td class="num">€15.59</td><td><a href="https://de.aliexpress.com/item/1005007863345171.html">42 sold</a></td></tr>
-<tr><td>Extra 2.4 GHz SMA antennas <span class="tag">360°</span></td><td class="why">9 in total for the circle and the reference.</td><td class="num">7</td><td class="num">€1.69</td><td class="num">€11.83</td><td><a href="https://de.aliexpress.com/item/1005001354946270.html">link</a></td></tr>
-<tr><td>Extra RG316 cables, 30 cm <span class="tag">360°</span></td><td class="why">Equal-length feed for each antenna.</td><td class="num">9</td><td class="num">€1.39</td><td class="num">€12.51</td><td><a href="https://de.aliexpress.com/item/1005002703888649.html">link</a></td></tr>
-<tr><td>External 10 MHz GPSDO with PPS (OCXO) <span class="tag">timing</span></td><td class="why">Exact time stamps on the B210 via its 10 MHz and PPS inputs. Only needed for multi-receiver timing.</td><td class="num">1</td><td class="num">€152.69</td><td class="num">€152.69</td><td><a href="https://de.aliexpress.com/item/1005009260895113.html">4 sold</a></td></tr>
-<tr class="total"><td colspan="4">360° option (without GPSDO)</td><td class="num">≈ €40</td><td></td></tr>
+<tr><td>SMA fixed attenuator, 2 W, DC–6 GHz</td><td class="var">Color: 40DB ×2, 20DB ×1, 10DB ×1</td><td class="why">Conducted tests: transmitter → attenuators → B210. Sets an exact signal level for the sensitivity curve and protects the B210 input.</td><td class="num">4</td><td class="num">€2.15</td><td class="num">€8.60</td><td><a href="https://de.aliexpress.com/item/1005007082918637.html">4,000+ sold</a></td></tr>
+<tr><td>U.FL (IPEX) to SMA female pigtail, 15 cm (10 pcs)</td><td class="var">10 pieces</td><td class="why">Connects the ESP32-32U and the Heltec U.FL sockets to SMA cables and attenuators.</td><td class="num">1</td><td class="num">€8.99</td><td class="num">€8.99</td><td><a href="https://de.aliexpress.com/item/1005008123349562.html">link</a></td></tr>
+<tr><td>2-way SMA power splitter</td><td class="var">Farbe: SMA to 2x SMA 0-6G</td><td class="why">Feeds one beacon signal into both B210 channels by cable. Measures the channel phase offset without antennas or reflections. Take 0–6 GHz: the 0.5–6 GHz variant misses 433 MHz.</td><td class="num">1</td><td class="num">from €18.99</td><td class="num">€18.99</td><td><a href="https://de.aliexpress.com/item/1005008751462292.html">link</a></td></tr>
+<tr><td>ADF4351 signal generator 35 MHz–4.4 GHz, OLED, USB</td><td class="var">complete board with display</td><td class="why">Clean continuous carrier at any test frequency. Steps of −4, −1, +2 and +5 dBm plus attenuators give the sensitivity sweep. Use by cable only.</td><td class="num">1</td><td class="num">€44.39</td><td class="num">€44.39</td><td><a href="https://de.aliexpress.com/item/1005007472717995.html">link</a></td></tr>
+<tr><td>RF power meter 1 MHz–8 GHz, OLED</td><td class="var">Farbe: RF-Power8000</td><td class="why">Measures the real output of each source in dBm. With it, the B210's relative dB values can be converted to absolute power.</td><td class="num">1</td><td class="num">from €22.19</td><td class="num">€22.19</td><td><a href="https://de.aliexpress.com/item/1005001719848203.html">link</a></td></tr>
+<tr><td>Anti-static wrist strap, wired with clip</td><td class="var">wired version</td><td class="why">The B210 is a bare board. Wear it when you touch the board.</td><td class="num">1</td><td class="num">€4.69</td><td class="num">€4.69</td><td><a href="https://de.aliexpress.com/item/1005010001412157.html">102 sold</a></td></tr>
+<tr class="total"><td colspan="5">Subtotal D</td><td class="num">≈ €108</td><td></td></tr>
+</tbody>
+</table>
+<div class="chain">Conducted test:  ESP32-32U / Heltec / ADF4351 → U.FL-SMA pigtail → 40 dB → 40 dB → 20 dB → B210 RX2
+Channel calibration:  beacon → attenuators → 2-way splitter → two equal RG316 cables → RX2 A and RX2 B</div>
+<p class="note">Never connect a transmitter straight to the B210. An ESP32 sends up to about +20 dBm; use at least 40 dB of attenuation, and more for sensitivity tests.</p>
+
+<h2>E. Optional</h2>
+<table>
+<thead><tr><th>Part</th><th>Order exactly this variant</th><th class="why">Why</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Line</th><th>Link</th></tr></thead>
+<tbody>
+<tr><td>HMC253 8-way RF switch, DC–2.5 GHz</td><td class="var">module</td><td class="why">"Musical chairs" 360° direction finding at 2.4 GHz. Check the control voltage; use a level shifter if it needs 5 V logic.</td><td class="num">1</td><td class="num">€15.59</td><td class="num">€15.59</td><td><a href="https://de.aliexpress.com/item/1005007863345171.html">42 sold</a></td></tr>
+<tr><td>2.4/5.8 GHz antennas 3 dBi (10 pcs)</td><td class="var">Color: SMA Male</td><td class="why">8 circle antennas, 1 reference, 1 spare for the 360° array.</td><td class="num">1</td><td class="num">€12.19</td><td class="num">€12.19</td><td><a href="https://de.aliexpress.com/item/1005005260821498.html">link</a></td></tr>
+<tr><td>RG316 SMA-J to SMA-J</td><td class="var">Color: 30CM</td><td class="why">Equal feed cables for the 360° array.</td><td class="num">9</td><td class="num">from €1.25</td><td class="num">€11.25</td><td><a href="https://de.aliexpress.com/item/1005002703888649.html">link</a></td></tr>
+<tr><td>LC bandpass filter, SMA</td><td class="var">Farbe: 433M, 868M, 2.4G (one each)</td><td class="why">Blocks strong out-of-band signals (mobile, LTE) that can overload the receiver.</td><td class="num">3</td><td class="num">€6.89</td><td class="num">€20.67</td><td><a href="https://de.aliexpress.com/item/1005007539598090.html">263 sold</a></td></tr>
+<tr><td>CC1101 433 MHz module with SMA antenna</td><td class="var">433 MHz</td><td class="why">Programmable bursts with exact timing (driven by an ESP32). Better repeatability than a remote.</td><td class="num">1</td><td class="num">€2.59</td><td class="num">€2.59</td><td><a href="https://de.aliexpress.com/item/1005013161405923.html">274 sold</a></td></tr>
+<tr><td>External 10 MHz GPSDO with PPS (OCXO)</td><td class="var">standard</td><td class="why">Exact time stamps through the B210 10 MHz and PPS inputs. Only for multi-receiver timing.</td><td class="num">1</td><td class="num">€152.69</td><td class="num">€152.69</td><td><a href="https://de.aliexpress.com/item/1005009260895113.html">4 sold</a></td></tr>
+<tr class="total"><td colspan="5">360° set (switch + antennas + cables)</td><td class="num">≈ €39</td><td></td></tr>
 </tbody>
 </table>
 
 <h2>Check before you order</h2>
 <div class="card warn">
-  <h3>Power supply</h3>
+  <h3>Power</h3>
   <ul>
-    <li>Use <b>6 V</b> only. Never connect a 12 V supply to the B210.</li>
-    <li>The Ettus manual gives 6 V, 3 A, but not the barrel size. Test-fit a 5.5 × 2.5 mm plug in the jack before you rely on it. A 2.5 mm plug on a 2.1 mm pin is loose and can lose contact.</li>
-    <li>Before the first connection, measure the plug with a multimeter: about 6 V, <b>centre positive</b>.</li>
-    <li>If you see unexpected spurs in the spectrum, try a better supply (for example a Mean Well 6 V adapter from a German electronics shop).</li>
+    <li>6 V only. Never connect a 12 V supply to the B210.</li>
+    <li>Before the first connection, measure the supply with a multimeter through the adapter: about 6 V, <b>centre positive</b>.</li>
+    <li>If the 5.5 × 2.5 plug already sits firmly in the B210 jack, you do not need the adapter.</li>
+    <li>Cheap supplies can add spurs to the spectrum. If you see them, try a Mean Well 6 V adapter from a German electronics shop.</li>
   </ul>
 </div>
 <div class="card warn">
-  <h3>Connectors</h3>
+  <h3>Variants</h3>
   <ul>
-    <li>The B210 has <b>SMA female</b> jacks. Buy antennas with <b>SMA male</b> (centre pin). Many Wi-Fi antennas are RP-SMA and do not connect properly.</li>
-    <li>The USB cable must be <b>USB 3.0 Type-B</b> (square, blue, with the extra top part). Printer cables are often only USB 2.0.</li>
+    <li>The listed price is for the variant AliExpress shows first. The variant in the green column can cost more ("from").</li>
+    <li>Antennas: "needle", "pin" or "SMA Male" is correct. "Hole" or "RP-SMA" is wrong for the B210.</li>
   </ul>
 </div>
 <div class="card">
-  <h3 style="margin:0 0 6px;font-size:1rem">Ordering from Germany</h3>
+  <h3>Ordering from Germany</h3>
   <ul>
-    <li>Prices on de.aliexpress.com already include German VAT (19 %) at checkout.</li>
-    <li>Many sellers ship free from €10 per store. Group items by store to save shipping.</li>
-    <li>The price shown on a listing is its cheapest variant. The variant you need (USB 3.0, 6 V 3 A, 868 MHz) can cost more.</li>
-    <li>Prices change daily. The totals on this page are a guide, not a quote.</li>
+    <li>de.aliexpress.com prices include 19 % VAT at checkout.</li>
+    <li>Many stores ship free from €10 per store. Group items by store.</li>
+    <li>Prices change daily. Totals here are a guide, not a quote.</li>
   </ul>
 </div>
 <div class="card">
-  <h3 style="margin:0 0 6px;font-size:1rem">Not on AliExpress</h3>
+  <h3>Buy locally (not worth it on AliExpress)</h3>
   <ul>
-    <li><b>Case:</b> AliExpress sells B210 clones with cases, not cases for the genuine Ettus board. Options: the Ettus B200/B210 enclosure kit (about US$191), or standoffs plus an acrylic plate. Handle the bare board by its edges and keep it in an anti-static bag.</li>
+    <li><b>Case:</b> AliExpress only sells cases together with B210 clones. Use standoffs plus an acrylic plate, or the Ettus B200/B210 enclosure kit (about US$191).</li>
+    <li>Small tripod with 1/4-inch screw, M5 T-nuts and screws, power bank, measuring tape, multimeter.</li>
+    <li>Raspberry Pi 5 with official power supply (optional, for long single-band monitoring): buy from a German Raspberry Pi reseller.</li>
   </ul>
 </div>
 
 <h2>First test after the parts arrive</h2>
 <div class="card">
   <ol>
-    <li>Fit the standoffs and put the terminators on both TX/RX ports.</li>
+    <li>Wear the wrist strap. Fit the standoffs. Put the terminators on both TX/RX ports.</li>
     <li>Install UHD. Connect the USB 3.0 cable to a blue port on the laptop.</li>
     <li>Run <code>uhd_find_devices</code>. It must show product B210.</li>
     <li>Run <code>uhd_usrp_probe</code>. It must show two RX channels and "Operating over USB 3".</li>
-    <li>Measure the power supply, then connect it.</li>
+    <li>Measure the supply through the adapter (6 V, centre positive), then connect it.</li>
   </ol>
 </div>
 
-<footer>Prices and links checked on de.aliexpress.com, 4 December 2026. Not affiliated with any seller. Ettus and USRP are trademarks of their owners.</footer>
+<footer>Listings and variants checked on de.aliexpress.com, 4 December 2026. Not affiliated with any seller. Ettus and USRP are trademarks of their owners.</footer>
 </main>
 </body>
 </html>
