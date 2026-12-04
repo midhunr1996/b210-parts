@@ -3,195 +3,417 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>USRP B210 parts list (AliExpress, Germany)</title>
+<title>USRP B210 Interference Detector · Complete parts list</title>
+<meta name="description" content="Complete AliExpress (Germany) parts list for a USRP B210 interference detector with direction finding and IMU.">
 <style>
-  :root { --ink:#1d2433; --muted:#5b6475; --line:#dde2ea; --bg:#f6f7f9; --card:#fff; --accent:#1f5fa8; --warn:#9a5b00; --warnbg:#fff6e5; --ok:#1d6b3a; }
+  :root {
+    --ink:#14213d; --ink-2:#3d4a66; --muted:#6b7690; --line:#e3e7ef; --bg:#f4f6fb; --card:#ffffff;
+    --navy:#0f1f3d; --navy-2:#1b3363; --accent:#ff7a1a; --accent-2:#ffb15c;
+    --c1:#2563eb; --c2:#0d9488; --c3:#7c3aed; --c4:#db2777; --c5:#ea580c; --c6:#475569; --c7:#94a3b8;
+    --ok:#15803d; --okbg:#e8f6ee; --warn:#9a5b00; --warnbg:#fff6e8;
+    --radius:16px; --shadow:0 1px 2px rgba(15,31,61,.06), 0 8px 24px rgba(15,31,61,.06);
+  }
   * { box-sizing:border-box; }
-  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
-  main { max-width:1180px; margin:0 auto; padding:24px 16px 48px; }
-  h1 { font-size:1.7rem; margin:0 0 4px; }
-  h2 { font-size:1.25rem; margin:32px 0 6px; }
-  h2 + p { margin:0 0 10px; color:var(--muted); }
-  p.lead { color:var(--muted); margin:0 0 16px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:12px 0; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
-  .stat b { display:block; font-size:1.55rem; }
-  .stat span { color:var(--muted); font-size:.9rem; }
-  .stat.main { border-color:var(--accent); }
-  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:.93rem; }
-  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { background:#eef1f5; font-weight:600; }
-  td.num, th.num { text-align:right; white-space:nowrap; }
-  td.var { font-weight:600; color:var(--ok); }
-  tr.total td { font-weight:700; background:#f3f6fa; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif; color:var(--ink); background:var(--bg); font-variant-numeric:tabular-nums; }
+  a { color:var(--c1); text-underline-offset:2px; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid var(--accent); outline-offset:2px; border-radius:6px; }
+
+  /* hero */
+  .hero { background:radial-gradient(1200px 400px at 85% -10%, rgba(255,122,26,.35), transparent 60%), linear-gradient(135deg,var(--navy),var(--navy-2)); color:#fff; padding:40px 20px 96px; }
+  .wrap { max-width:1200px; margin:0 auto; }
+  .eyebrow { display:inline-flex; gap:8px; align-items:center; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-2); font-weight:700; }
+  .hero h1 { font-size:clamp(1.8rem,1.2rem + 2.4vw,3rem); line-height:1.1; margin:10px 0 10px; letter-spacing:-.02em; }
+  .hero p { max-width:720px; color:#c9d3ea; margin:0; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .badge { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18); padding:4px 10px; border-radius:99px; font-size:.82rem; color:#e6ecfa; }
+
+  /* total panel */
+  .total-panel { margin:-64px auto 0; max-width:1200px; padding:0 20px; position:relative; }
+  .total-card { background:var(--card); border-radius:22px; box-shadow:0 20px 50px rgba(15,31,61,.18); padding:24px; display:grid; grid-template-columns:minmax(240px,1fr) 2fr; gap:24px; align-items:center; }
+  .grand .label { font-size:.85rem; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.06em; }
+  .grand .amount { font-size:clamp(2.6rem,2rem + 2.5vw,3.8rem); font-weight:800; letter-spacing:-.03em; line-height:1; margin:6px 0; color:var(--navy); }
+  .grand .amount small { font-size:.45em; color:var(--muted); font-weight:600; }
+  .grand .sub { color:var(--muted); font-size:.9rem; }
+  .progress { margin-top:14px; }
+  .bar-outer { height:10px; background:#eef1f7; border-radius:99px; overflow:hidden; }
+  .bar-inner { height:100%; width:0; background:linear-gradient(90deg,var(--accent),var(--accent-2)); transition:width .3s ease; }
+  .progress-text { font-size:.85rem; color:var(--ink-2); margin-top:6px; }
+  .split { display:flex; height:14px; border-radius:99px; overflow:hidden; margin-bottom:14px; }
+  .split span { display:block; height:100%; }
+  .legend { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:8px 16px; }
+  .legend a { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); padding:6px 8px; border-radius:10px; }
+  .legend a:hover { background:#f3f6fb; }
+  .dot { width:12px; height:12px; border-radius:4px; flex:none; }
+  .legend .name { flex:1; font-size:.92rem; }
+  .legend .val { font-weight:700; }
+
+  main { max-width:1200px; margin:0 auto; padding:28px 20px 60px; }
+  .section { margin-top:36px; scroll-margin-top:16px; }
+  .sec-head { display:flex; align-items:center; gap:14px; margin-bottom:12px; }
+  .sec-icon { width:44px; height:44px; border-radius:12px; display:grid; place-items:center; color:#fff; flex:none; box-shadow:var(--shadow); }
+  .sec-icon svg { width:24px; height:24px; }
+  .sec-head h2 { margin:0; font-size:1.3rem; letter-spacing:-.01em; }
+  .sec-head p { margin:2px 0 0; color:var(--muted); font-size:.92rem; }
+  .sec-total { margin-left:auto; text-align:right; white-space:nowrap; }
+  .sec-total b { font-size:1.35rem; display:block; }
+  .sec-total span { font-size:.78rem; color:var(--muted); }
+
+  .table-card { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; border:1px solid var(--line); }
+  table { width:100%; border-collapse:collapse; font-size:.93rem; }
+  th { text-align:left; font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); background:#f8fafd; padding:10px 12px; border-bottom:1px solid var(--line); }
+  td { padding:12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  tr:last-child td { border-bottom:none; }
+  tbody tr { transition:background .15s; }
+  tbody tr:hover { background:#fafbfe; }
+  tr.done td { background:#f3faf5; }
+  tr.done .pname { text-decoration:line-through; text-decoration-color:rgba(21,128,61,.6); }
+  .pname { font-weight:650; }
+  .why { color:var(--ink-2); font-size:.86rem; margin-top:3px; }
+  .pill { display:inline-block; background:var(--okbg); color:var(--ok); font-weight:650; font-size:.8rem; padding:3px 9px; border-radius:99px; border:1px solid #cfe9d9; }
+  .num { text-align:right; white-space:nowrap; }
+  .from { color:var(--muted); font-size:.75rem; display:block; }
+  .buy { display:inline-flex; align-items:center; gap:6px; background:var(--navy); color:#fff; text-decoration:none; font-weight:650; font-size:.82rem; padding:7px 12px; border-radius:10px; white-space:nowrap; }
+  .buy:hover { background:var(--navy-2); }
+  .sold { display:block; font-size:.72rem; color:var(--muted); margin-top:4px; text-align:center; }
+  .chk { width:20px; height:20px; accent-color:var(--ok); cursor:pointer; }
+
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .card { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); border:1px solid var(--line); padding:18px 20px; }
+  .card h3 { margin:0 0 8px; font-size:1.02rem; }
+  .card.warn { background:var(--warnbg); border-color:#f3dcb4; }
+  .card.warn h3 { color:var(--warn); }
+  .card ul, .card ol { margin:6px 0 0; padding-left:20px; }
+  .card li { margin:3px 0; }
+  .mini { width:100%; border-collapse:collapse; font-size:.88rem; }
+  .mini td, .mini th { padding:7px 8px; border-bottom:1px solid var(--line); }
+  .mini th { background:none; padding-left:8px; }
+  code { background:#eef1f7; padding:1px 6px; border-radius:5px; font-size:.86em; }
+  .flow { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:.86rem; margin:6px 0 10px; }
+  .flow span { background:#f1f4fa; border:1px solid var(--line); padding:4px 9px; border-radius:8px; }
+  .flow i { color:var(--muted); font-style:normal; }
+  svg.diagram { width:100%; height:auto; display:block; }
   .note { color:var(--muted); font-size:.85rem; }
-  a { color:var(--accent); }
-  .warn { background:var(--warnbg); border-color:#f0d7a8; }
-  .warn h3 { color:var(--warn); }
-  h3 { margin:0 0 6px; font-size:1rem; }
-  ul, ol { margin:6px 0; padding-left:20px; }
-  code { background:#eef1f5; padding:1px 5px; border-radius:4px; }
-  .chain { font-family:ui-monospace,Consolas,monospace; font-size:.88rem; background:#f3f6fa; padding:10px 12px; border-radius:8px; overflow-x:auto; white-space:pre; }
-  footer { color:var(--muted); font-size:.85rem; margin-top:32px; }
-  @media (max-width:760px) { .why { display:none; } table { display:block; overflow-x:auto; } th, td { padding:8px 6px; } }
-  @media print { body { background:#fff; } .card, table { border-color:#bbb; } a { color:#000; } }
+  footer { max-width:1200px; margin:0 auto; padding:0 20px 40px; color:var(--muted); font-size:.85rem; }
+
+  @media (max-width:860px) {
+    .total-card { grid-template-columns:1fr; }
+    .grid2 { grid-template-columns:1fr; }
+    .col-why { display:none; }
+    .table-card { overflow-x:auto; }
+    .table-card table { min-width:640px; }
+    .grid2 > * { min-width:0; }
+  }
+  @media print {
+    body { background:#fff; } .hero { background:var(--navy) !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .buy { background:none; color:var(--ink); border:1px solid #999; } .chk, .progress { display:none; }
+    .table-card, .card, .total-card { box-shadow:none; }
+  }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
 </style>
 </head>
 <body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">● Shopping list · AliExpress Germany</span>
+    <h1>USRP B210 Interference Detector<br>Complete parts list</h1>
+    <p>You only have the bare Ettus USRP B210 board, so this list has everything else: power, cables, antennas, signal sources, the direction-finding bar on a tripod, the accelerometer (IMU) with its wiring, the measurement bench and the tools. Every link was checked on de.aliexpress.com, and the green label is the exact variant to select.</p>
+    <div class="badges">
+      <span class="badge">Checked 4 December 2026</span>
+      <span class="badge">Prices incl. 19 % VAT</span>
+      <span class="badge">433 MHz · 868 MHz · 2.4 GHz</span>
+      <span class="badge">Receive only</span>
+    </div>
+  </div>
+</header>
+
+<section class="total-panel" aria-label="Total cost">
+  <div class="total-card">
+    <div class="grand">
+      <div class="label">Total to order</div>
+      <div class="amount" id="grand">€0</div>
+      <div class="sub"><span id="count">0</span> items · optional parts not included · plus shipping (often free from €10 per store)</div>
+      <div class="progress">
+        <div class="bar-outer"><div class="bar-inner" id="pbar"></div></div>
+        <div class="progress-text" id="ptext">Tick items as you order them.</div>
+      </div>
+    </div>
+    <div>
+      <div class="split" id="split" aria-hidden="true"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </div>
+</section>
+
 <main>
+  <div id="sections"></div>
 
-<h1>USRP B210 parts list</h1>
-<p class="lead">Exact AliExpress parts (Germany) for a bare Ettus USRP B210 board, used as a receive-only interference detector with direction finding on 433 MHz, 868 MHz and 2.4 GHz. Every listing below was opened on de.aliexpress.com on 4 December 2026, and the green column gives the exact variant to select. Prices include German VAT.</p>
+  <section class="section" id="build">
+    <div class="sec-head"><div class="sec-icon" style="background:var(--c3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M7 12V6m10 6V6M12 12v8"/></svg></div>
+      <div><h2>How it goes together</h2><p>The direction-finding bar with antennas, IMU and tripod.</p></div></div>
+    <div class="card">
+      <svg class="diagram" viewBox="0 0 900 370" role="img" aria-label="Drawing of the antenna bar on a light stand: two antennas at the ends, the IMU in the middle on top, the B210 and the IMU's ESP32 under the bar, cables to the laptop">
+        <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6b7690"/></marker></defs>
+        <!-- antennas -->
+        <line x1="190" y1="48" x2="190" y2="140" stroke="#14213d" stroke-width="7" stroke-linecap="round"/>
+        <line x1="710" y1="48" x2="710" y2="140" stroke="#14213d" stroke-width="7" stroke-linecap="round"/>
+        <rect x="174" y="140" width="32" height="12" rx="3" fill="#c7a34a"/><rect x="694" y="140" width="32" height="12" rx="3" fill="#c7a34a"/>
+        <text x="190" y="34" text-anchor="middle" font-size="14" fill="#3d4a66">Antenna A</text>
+        <text x="710" y="34" text-anchor="middle" font-size="14" fill="#3d4a66">Antenna B</text>
+        <rect x="160" y="152" width="60" height="8" rx="2" fill="#bcd3f5" stroke="#2563eb"/>
+        <rect x="680" y="152" width="60" height="8" rx="2" fill="#bcd3f5" stroke="#2563eb"/>
+        <!-- spacing -->
+        <line x1="198" y1="78" x2="702" y2="78" stroke="#6b7690" stroke-dasharray="5 5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+        <rect x="335" y="64" width="230" height="28" rx="14" fill="#fff" stroke="#e3e7ef"/>
+        <text x="450" y="83" text-anchor="middle" font-size="13" fill="#14213d" font-weight="700">d = 6.1 / 17.3 / 34.5 cm</text>
+        <!-- bar -->
+        <rect x="90" y="160" width="720" height="24" rx="4" fill="#d5dbe6" stroke="#8a95ab"/>
+        <text x="300" y="177" text-anchor="middle" font-size="12" fill="#3d4a66">2020 aluminium profile, 500 mm</text>
+        <!-- IMU on top -->
+        <line x1="428" y1="134" x2="428" y2="160" stroke="#8a95ab" stroke-width="3"/><line x1="472" y1="134" x2="472" y2="160" stroke="#8a95ab" stroke-width="3"/>
+        <rect x="415" y="128" width="70" height="7" rx="2" fill="#bcd3f5" stroke="#2563eb"/>
+        <rect x="426" y="114" width="48" height="14" rx="3" fill="#db2777"/>
+        <text x="410" y="125" text-anchor="end" font-size="13" fill="#db2777" font-weight="700">BNO055 IMU</text>
+        <text x="410" y="141" text-anchor="end" font-size="11" fill="#db2777">on nylon standoffs</text>
+        <!-- under the bar: B210 and ESP32 -->
+        <rect x="232" y="190" width="150" height="40" rx="7" fill="#0f1f3d"/>
+        <text x="307" y="215" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">USRP B210</text>
+        <rect x="560" y="190" width="64" height="22" rx="4" fill="#0d9488"/>
+        <text x="592" y="205" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">ESP32</text>
+        <path d="M474 121 C 540 150, 585 165, 592 190" fill="none" stroke="#db2777" stroke-width="2" stroke-dasharray="3 3"/>
+        <text x="604" y="168" font-size="11" fill="#db2777">I²C wires</text>
+        <!-- RF cables -->
+        <path d="M190 184 C190 205, 210 212, 232 210" fill="none" stroke="#2563eb" stroke-width="3"/>
+        <path d="M710 184 C710 265, 420 265, 382 222" fill="none" stroke="#2563eb" stroke-width="3"/>
+        <text x="610" y="262" font-size="12" fill="#2563eb">Equal RG316 cables, 30 cm</text>
+        <!-- USB lines -->
+        <path d="M624 201 L 860 201" fill="none" stroke="#0d9488" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="860" y="194" text-anchor="end" font-size="11" fill="#0d9488">USB 2 m → laptop</text>
+        <path d="M262 230 L 262 330 L 40 330" fill="none" stroke="#0f1f3d" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="44" y="322" font-size="11" fill="#0f1f3d">USB 3.0 → laptop</text>
+        <!-- stand -->
+        <rect x="440" y="184" width="20" height="12" fill="#94a3b8"/>
+        <circle cx="450" cy="204" r="9" fill="#475569"/>
+        <line x1="450" y1="213" x2="450" y2="300" stroke="#475569" stroke-width="8"/>
+        <line x1="450" y1="300" x2="385" y2="356" stroke="#475569" stroke-width="6"/><line x1="450" y1="300" x2="515" y2="356" stroke="#475569" stroke-width="6"/><line x1="450" y1="300" x2="450" y2="358" stroke="#475569" stroke-width="6"/>
+        <text x="470" y="300" font-size="12" fill="#3d4a66">Mini ball head + 1/4″→M5 nut + T-nut</text>
+        <text x="470" y="318" font-size="12" fill="#3d4a66">Light stand 160 cm</text>
+      </svg>
+      <p class="note">Antenna holders, the IMU plate and the B210 plate are cut from the 3 mm acrylic sheet and fixed to the bar with M5 T-nuts. The B210 plate hangs under the bar near the centre, so both 30 cm cables reach. Holes: 6.5 mm for the SMA bulkheads and 5.5 mm for the M5 screws (step drill). The holders slide along the bar for each band.</p>
+    </div>
 
-<div class="grid">
-  <div class="card stat"><b>≈ €18</b><span>A. Power, USB, antennas</span></div>
-  <div class="card stat"><b>≈ €37</b><span>B. Test signal sources</span></div>
-  <div class="card stat"><b>≈ €21</b><span>C. Direction finding</span></div>
-  <div class="card stat"><b>≈ €108</b><span>D. Thesis test bench</span></div>
-  <div class="card stat main"><b>≈ €184</b><span>A + B + C + D</span></div>
-</div>
+    <div class="grid2" style="margin-top:18px">
+      <div class="card">
+        <h3>Power and RF chain</h3>
+        <div class="flow"><span>Wall socket</span><i>→</i><span>6 V 3 A supply (5.5×2.5)</span><i>→</i><span>Adapter (5.5×2.1)</span><i>→</i><span>B210 power jack</span></div>
+        <div class="flow"><span>Antenna (SMA male)</span><i>→</i><span>Bulkhead on bar</span><i>→</i><span>RG316 30 cm</span><i>→</i><span>B210 RX2 A / RX2 B</span></div>
+        <div class="flow"><span>50 Ω terminators</span><i>→</i><span>B210 TX/RX A and B</span></div>
+        <div class="flow"><span>B210 USB 3.0 Type-B</span><i>→</i><span>USB 3.0 cable</span><i>→</i><span>Laptop (blue port)</span></div>
+      </div>
+      <div class="card">
+        <h3>Accelerometer (IMU) wiring</h3>
+        <table class="mini">
+          <thead><tr><th>GY-BNO055 pin</th><th>ESP32 pin</th></tr></thead>
+          <tbody>
+            <tr><td>VIN</td><td>3V3</td></tr>
+            <tr><td>GND</td><td>GND</td></tr>
+            <tr><td>SDA</td><td>GPIO 21</td></tr>
+            <tr><td>SCL</td><td>GPIO 22</td></tr>
+          </tbody>
+        </table>
+        <div class="flow" style="margin-top:10px"><span>BNO055</span><i>→ I²C →</i><span>ESP32</span><i>→ USB serial (2 m cable) →</i><span>Laptop</span><i>→</i><span>heading + tilt with each B210 measurement</span></div>
+        <p class="note">Solder the header pins first. If readings freeze, set the I²C clock to 50 kHz (the BNO055 stretches the clock), or switch the board to UART mode.</p>
+      </div>
+    </div>
+  </section>
 
-<h2>The board and what it needs</h2>
-<div class="card">
-  The photos show a <b>genuine full-size Ettus USRP B210</b> (Spartan-6 XC6SLX150, four SMA ports, two coherent RX channels). No GPSDO, no case, no power supply, no USB cable.
-  <table style="margin-top:10px">
-    <thead><tr><th>B210 connector</th><th>Exact type</th><th>What fits</th></tr></thead>
-    <tbody>
-      <tr><td>RF A/B TX/RX, RF A/B RX2</td><td>SMA <b>female</b> (jack)</td><td>SMA <b>male</b> plug with centre pin. Not RP-SMA.</td></tr>
-      <tr><td>USB</td><td>USB 3.0 <b>Type-B</b> (blue, square with top bump)</td><td>USB 3.0 A to B cable. Not micro-B, not USB 2.0.</td></tr>
-      <tr><td>Power (J601)</td><td>DC barrel, 6 V, 3 A; <b>5.5 × 2.1 mm</b>, centre positive</td><td>6 V 3 A supply with a 5.5 × 2.1 plug, or the 5.5 × 2.5 supply below plus the adapter.</td></tr>
-      <tr><td>10 MHz, PPS</td><td>SMA female</td><td>Only for an external GPSDO (optional).</td></tr>
-      <tr><td>J504 GPIO header</td><td>3.3 V pin header</td><td>Control of the optional 8-way antenna switch.</td></tr>
-    </tbody>
-  </table>
-  <p class="note">Ettus gives J601 as 6 V, 3 A. The 5.5 × 2.1 size comes from an Ettus engineer's answer on the USRP mailing list (some third-party adapters claim 5.5 × 2.5). The power solution below works for both sizes.</p>
-</div>
+  <section class="section" id="check">
+    <div class="sec-head"><div class="sec-icon" style="background:var(--warn)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 16H3z"/><path d="M12 10v4m0 3v.5"/></svg></div>
+      <div><h2>Check before you order</h2><p>The details that make the parts fit this exact board.</p></div></div>
+    <div class="grid2">
+      <div class="card warn">
+        <h3>B210 connectors</h3>
+        <ul>
+          <li><b>RF ports:</b> SMA female. Buy <b>SMA male</b> (pin). "Hole" or "RP-SMA" variants do not fit.</li>
+          <li><b>USB:</b> USB 3.0 <b>Type-B</b>. Not micro-B, not USB 2.0.</li>
+          <li><b>Power:</b> 6 V, 3 A, barrel <b>5.5 × 2.1 mm</b>, centre positive. The supply has a 5.5 × 2.5 plug, so the adapter is included.</li>
+          <li>Measure the supply with the multimeter (≈ 6 V, centre +) before the first connection. Never use 12 V.</li>
+        </ul>
+      </div>
+      <div class="card warn">
+        <h3>Safety and legal</h3>
+        <ul>
+          <li>Keep the terminators on both TX/RX ports, so the board cannot transmit.</li>
+          <li>Never connect a transmitter straight to the B210. Use ≥ 40 dB attenuation.</li>
+          <li>The ADF4351 generator is for cable tests only.</li>
+          <li>Respect the 868 MHz duty-cycle limit. Do not modify the microwave oven. Jammers are illegal.</li>
+          <li>Wear the anti-static strap when you touch the bare board.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Ordering tips (Germany)</h3>
+        <ul>
+          <li>Prices include 19 % VAT at checkout.</li>
+          <li>Group items by store: many ship free from €10 per store.</li>
+          <li>"from" means the price shown is the cheapest variant. The variant you need can cost a little more.</li>
+          <li>Prices change daily. The total is a guide, not a quote.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Not on this list</h3>
+        <ul>
+          <li><b>Laptop</b> with a USB 3.0 port and Ubuntu (UHD driver). If it only has USB-C, add the USB-C to USB-B cable from the optional list.</li>
+          <li><b>Microwave oven</b> (household, unmodified) as the broadband interference source.</li>
+          <li><b>Case:</b> AliExpress sells cases only with B210 clones. The acrylic base plate plus standoffs protects the board.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-<h2>A. Power, USB and antennas</h2>
-<p>Needed to switch the board on and receive.</p>
-<table>
-<thead><tr><th>Part</th><th>Order exactly this variant</th><th class="why">Why</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Line</th><th>Link</th></tr></thead>
-<tbody>
-<tr><td>Vention USB 3.0 cable, A to B</td><td class="var">Color: USB3.0 Schwarz · Length: 1m</td><td class="why">B210 to laptop. Do not pick "Verbessertes Schwarz-Blau" unless it says USB 3.0.</td><td class="num">1</td><td class="num">from €2.29</td><td class="num">€2.29</td><td><a href="https://de.aliexpress.com/item/1005002170468196.html">Vention</a> · <a href="https://de.aliexpress.com/item/1005005608438947.html">alt. SAMZHE</a> (pick "Black USB 3.0")</td></tr>
-<tr><td>Power supply 6 V 3 A, plug 5.5 × 2.5 mm (seller states centre positive)</td><td class="var">Steckertyp: EU · Ausgangsspannung: 6V · Ausgangsstrom: 3A</td><td class="why">External power for two-channel use.</td><td class="num">1</td><td class="num">from €2.39</td><td class="num">€2.39</td><td><a href="https://de.aliexpress.com/item/1005005815301733.html">10,000+ sold</a></td></tr>
-<tr><td>DC adapter: 5.5 × 2.5 female → <b>5.5 × 2.1 male</b></td><td class="var">Color: 5.5x2.1 to 5.5x2.5</td><td class="why">Turns the supply's 2.5 mm plug into the B210's 2.1 mm plug.</td><td class="num">1</td><td class="num">€0.39</td><td class="num">€0.39</td><td><a href="https://de.aliexpress.com/item/1005004609430055.html">link</a></td></tr>
-<tr><td>SMA 50 Ω terminator, 2 W, 6 GHz (2-pack)</td><td class="var">2PCS</td><td class="why">Close both TX/RX ports. The board then cannot transmit.</td><td class="num">1</td><td class="num">€1.99</td><td class="num">€1.99</td><td><a href="https://de.aliexpress.com/item/1005009195250750.html">1,000+ sold</a></td></tr>
-<tr><td>M3 nylon standoff set</td><td class="var">any set with M3 male-female</td><td class="why">Lifts the bare board. Protects the bottom from shorts.</td><td class="num">1</td><td class="num">€3.59</td><td class="num">€3.59</td><td><a href="https://de.aliexpress.com/item/32964196843.html">314 sold</a></td></tr>
-<tr><td>2.4 GHz rubber antenna 3 dBi (2-pack)</td><td class="var">Color: B needle (= SMA male, pin)</td><td class="why">Wi-Fi, Bluetooth, microwave oven. "A hole" is RP-SMA: do not take it.</td><td class="num">1</td><td class="num">€1.79</td><td class="num">€1.79</td><td><a href="https://de.aliexpress.com/item/1005006140909157.html">link</a></td></tr>
-<tr><td>868 MHz antenna 3 dBi, SMA male (2-pack)</td><td class="var">Color: GSM Spring antenna</td><td class="why">LoRa, continuous carrier.</td><td class="num">1</td><td class="num">€1.39</td><td class="num">€1.39</td><td><a href="https://de.aliexpress.com/item/1005007354656390.html">1,000+ sold</a></td></tr>
-<tr><td>433 MHz antenna 3 dBi, SMA-J male (2-pack)</td><td class="var">Color: Spring antenna</td><td class="why">Remote-control bursts.</td><td class="num">1</td><td class="num">€1.29</td><td class="num">€1.29</td><td><a href="https://de.aliexpress.com/item/1005007341406994.html">500+ sold</a></td></tr>
-<tr><td>RG316 cable, SMA-J male to SMA-J male</td><td class="var">Color: 30CM</td><td class="why">Bar to B210. Order both together so they have the same length.</td><td class="num">2</td><td class="num">from €1.25</td><td class="num">€2.50</td><td><a href="https://de.aliexpress.com/item/1005002703888649.html">404 sold</a></td></tr>
-<tr class="total"><td colspan="5">Subtotal A</td><td class="num">≈ €18</td><td></td></tr>
-</tbody>
-</table>
-<div class="chain">Wall socket → 6 V 3 A supply (5.5×2.5 plug) → adapter (5.5×2.1 plug) → B210 J601
-Antenna (SMA male) → bulkhead on bar → RG316 30 cm (SMA male) → B210 RX2 A / RX2 B
-Terminators → B210 TX/RX A and TX/RX B</div>
-
-<h2>B. Test signal sources</h2>
-<p>The four signal types of the task sheet, from legal low-power devices.</p>
-<table>
-<thead><tr><th>Part</th><th>Order exactly this variant</th><th class="why">Why</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Line</th><th>Link</th></tr></thead>
-<tbody>
-<tr><td>ESP32 DevKitC with <b>WROOM-32U</b> (external antenna socket)</td><td class="var">Farbe: 32U Type-C</td><td class="why">Wi-Fi / Bluetooth test signal and 2.4 GHz beacon. The 32U has a U.FL socket, so it can feed a cable for conducted tests or an SMA antenna.</td><td class="num">2</td><td class="num">from €3.89</td><td class="num">€7.78</td><td><a href="https://de.aliexpress.com/item/1005008949552110.html">3,000+ sold</a></td></tr>
-<tr><td>Heltec WiFi LoRa 32 V3</td><td class="var">Farbe: V3 863-928 Spring</td><td class="why">LoRa sweeps and continuous carrier at 868 MHz. Also the 868 MHz beacon. Do not take the "433-510" variants.</td><td class="num">1</td><td class="num">€25.59</td><td class="num">€25.59</td><td><a href="https://de.aliexpress.com/item/1005006902338879.html">700+ sold</a></td></tr>
-<tr><td>433 MHz 4-button remote with receiver</td><td class="var">4CH set</td><td class="why">Short bursts. Also the 433 MHz beacon.</td><td class="num">1</td><td class="num">€3.79</td><td class="num">€3.79</td><td><a href="https://de.aliexpress.com/item/4000333583334.html">429 sold</a></td></tr>
-<tr class="total"><td colspan="5">Subtotal B</td><td class="num">≈ €37</td><td></td></tr>
-</tbody>
-</table>
-<p class="note">Broadband interference: a household microwave oven (not modified). Jammers are illegal in Germany.</p>
-
-<h2>C. Direction finding</h2>
-<p>Two-antenna bar with half-wavelength spacing, plus the IMU for map direction.</p>
-<table>
-<thead><tr><th>Part</th><th>Order exactly this variant</th><th class="why">Why</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Line</th><th>Link</th></tr></thead>
-<tbody>
-<tr><td>2020 aluminium profile</td><td class="var">Führungsgröße: 500MM · Farbe: 1PCS 2020</td><td class="why">The bar. Holders slide to 34.5 cm (433), 17.3 cm (868) or 6.1 cm (2.44 GHz).</td><td class="num">1</td><td class="num">€3.99</td><td class="num">€3.99</td><td><a href="https://de.aliexpress.com/item/1005002645411058.html">333 sold</a></td></tr>
-<tr><td>SMA female–female <b>bulkhead</b> (panel mount, with nut)</td><td class="var">single variant</td><td class="why">Fixes each antenna through a hole in a small bracket on the bar.</td><td class="num">2</td><td class="num">€0.96</td><td class="num">€1.92</td><td><a href="https://de.aliexpress.com/item/1005008160115152.html">416 sold</a></td></tr>
-<tr><td>GY-BNO055 9-axis IMU</td><td class="var">1 piece</td><td class="why">Heading and tilt of the bar (accelerometer, gyroscope, compass).</td><td class="num">1</td><td class="num">€9.79</td><td class="num">€9.79</td><td><a href="https://de.aliexpress.com/item/1005010509774467.html">220 sold</a></td></tr>
-<tr><td>Dupont jumper wires, 120 pcs</td><td class="var">M-M, M-F, F-F mix</td><td class="why">Wires the IMU (and the optional switch) to the ESP32.</td><td class="num">1</td><td class="num">€5.29</td><td class="num">€5.29</td><td><a href="https://de.aliexpress.com/item/1005006761133489.html">link</a></td></tr>
-<tr class="total"><td colspan="5">Subtotal C</td><td class="num">≈ €21</td><td></td></tr>
-</tbody>
-</table>
-
-<h2>D. Thesis test bench and measurement</h2>
-<p>These parts make the performance tests repeatable: sensitivity, detection and false-alarm rate, absolute power, and channel calibration by cable.</p>
-<table>
-<thead><tr><th>Part</th><th>Order exactly this variant</th><th class="why">Why it matters for the thesis</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Line</th><th>Link</th></tr></thead>
-<tbody>
-<tr><td>SMA fixed attenuator, 2 W, DC–6 GHz</td><td class="var">Color: 40DB ×2, 20DB ×1, 10DB ×1</td><td class="why">Conducted tests: transmitter → attenuators → B210. Sets an exact signal level for the sensitivity curve and protects the B210 input.</td><td class="num">4</td><td class="num">€2.15</td><td class="num">€8.60</td><td><a href="https://de.aliexpress.com/item/1005007082918637.html">4,000+ sold</a></td></tr>
-<tr><td>U.FL (IPEX) to SMA female pigtail, 15 cm (10 pcs)</td><td class="var">10 pieces</td><td class="why">Connects the ESP32-32U and the Heltec U.FL sockets to SMA cables and attenuators.</td><td class="num">1</td><td class="num">€8.99</td><td class="num">€8.99</td><td><a href="https://de.aliexpress.com/item/1005008123349562.html">link</a></td></tr>
-<tr><td>2-way SMA power splitter</td><td class="var">Farbe: SMA to 2x SMA 0-6G</td><td class="why">Feeds one beacon signal into both B210 channels by cable. Measures the channel phase offset without antennas or reflections. Take 0–6 GHz: the 0.5–6 GHz variant misses 433 MHz.</td><td class="num">1</td><td class="num">from €18.99</td><td class="num">€18.99</td><td><a href="https://de.aliexpress.com/item/1005008751462292.html">link</a></td></tr>
-<tr><td>ADF4351 signal generator 35 MHz–4.4 GHz, OLED, USB</td><td class="var">complete board with display</td><td class="why">Clean continuous carrier at any test frequency. Steps of −4, −1, +2 and +5 dBm plus attenuators give the sensitivity sweep. Use by cable only.</td><td class="num">1</td><td class="num">€44.39</td><td class="num">€44.39</td><td><a href="https://de.aliexpress.com/item/1005007472717995.html">link</a></td></tr>
-<tr><td>RF power meter 1 MHz–8 GHz, OLED</td><td class="var">Farbe: RF-Power8000</td><td class="why">Measures the real output of each source in dBm. With it, the B210's relative dB values can be converted to absolute power.</td><td class="num">1</td><td class="num">from €22.19</td><td class="num">€22.19</td><td><a href="https://de.aliexpress.com/item/1005001719848203.html">link</a></td></tr>
-<tr><td>Anti-static wrist strap, wired with clip</td><td class="var">wired version</td><td class="why">The B210 is a bare board. Wear it when you touch the board.</td><td class="num">1</td><td class="num">€4.69</td><td class="num">€4.69</td><td><a href="https://de.aliexpress.com/item/1005010001412157.html">102 sold</a></td></tr>
-<tr class="total"><td colspan="5">Subtotal D</td><td class="num">≈ €108</td><td></td></tr>
-</tbody>
-</table>
-<div class="chain">Conducted test:  ESP32-32U / Heltec / ADF4351 → U.FL-SMA pigtail → 40 dB → 40 dB → 20 dB → B210 RX2
-Channel calibration:  beacon → attenuators → 2-way splitter → two equal RG316 cables → RX2 A and RX2 B</div>
-<p class="note">Never connect a transmitter straight to the B210. An ESP32 sends up to about +20 dBm; use at least 40 dB of attenuation, and more for sensitivity tests.</p>
-
-<h2>E. Optional</h2>
-<table>
-<thead><tr><th>Part</th><th>Order exactly this variant</th><th class="why">Why</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Line</th><th>Link</th></tr></thead>
-<tbody>
-<tr><td>HMC253 8-way RF switch, DC–2.5 GHz</td><td class="var">module</td><td class="why">"Musical chairs" 360° direction finding at 2.4 GHz. Check the control voltage; use a level shifter if it needs 5 V logic.</td><td class="num">1</td><td class="num">€15.59</td><td class="num">€15.59</td><td><a href="https://de.aliexpress.com/item/1005007863345171.html">42 sold</a></td></tr>
-<tr><td>2.4/5.8 GHz antennas 3 dBi (10 pcs)</td><td class="var">Color: SMA Male</td><td class="why">8 circle antennas, 1 reference, 1 spare for the 360° array.</td><td class="num">1</td><td class="num">€12.19</td><td class="num">€12.19</td><td><a href="https://de.aliexpress.com/item/1005005260821498.html">link</a></td></tr>
-<tr><td>RG316 SMA-J to SMA-J</td><td class="var">Color: 30CM</td><td class="why">Equal feed cables for the 360° array.</td><td class="num">9</td><td class="num">from €1.25</td><td class="num">€11.25</td><td><a href="https://de.aliexpress.com/item/1005002703888649.html">link</a></td></tr>
-<tr><td>LC bandpass filter, SMA</td><td class="var">Farbe: 433M, 868M, 2.4G (one each)</td><td class="why">Blocks strong out-of-band signals (mobile, LTE) that can overload the receiver.</td><td class="num">3</td><td class="num">€6.89</td><td class="num">€20.67</td><td><a href="https://de.aliexpress.com/item/1005007539598090.html">263 sold</a></td></tr>
-<tr><td>CC1101 433 MHz module with SMA antenna</td><td class="var">433 MHz</td><td class="why">Programmable bursts with exact timing (driven by an ESP32). Better repeatability than a remote.</td><td class="num">1</td><td class="num">€2.59</td><td class="num">€2.59</td><td><a href="https://de.aliexpress.com/item/1005013161405923.html">274 sold</a></td></tr>
-<tr><td>External 10 MHz GPSDO with PPS (OCXO)</td><td class="var">standard</td><td class="why">Exact time stamps through the B210 10 MHz and PPS inputs. Only for multi-receiver timing.</td><td class="num">1</td><td class="num">€152.69</td><td class="num">€152.69</td><td><a href="https://de.aliexpress.com/item/1005009260895113.html">4 sold</a></td></tr>
-<tr class="total"><td colspan="5">360° set (switch + antennas + cables)</td><td class="num">≈ €39</td><td></td></tr>
-</tbody>
-</table>
-
-<h2>Check before you order</h2>
-<div class="card warn">
-  <h3>Power</h3>
-  <ul>
-    <li>6 V only. Never connect a 12 V supply to the B210.</li>
-    <li>Before the first connection, measure the supply with a multimeter through the adapter: about 6 V, <b>centre positive</b>.</li>
-    <li>If the 5.5 × 2.5 plug already sits firmly in the B210 jack, you do not need the adapter.</li>
-    <li>Cheap supplies can add spurs to the spectrum. If you see them, try a Mean Well 6 V adapter from a German electronics shop.</li>
-  </ul>
-</div>
-<div class="card warn">
-  <h3>Variants</h3>
-  <ul>
-    <li>The listed price is for the variant AliExpress shows first. The variant in the green column can cost more ("from").</li>
-    <li>Antennas: "needle", "pin" or "SMA Male" is correct. "Hole" or "RP-SMA" is wrong for the B210.</li>
-  </ul>
-</div>
-<div class="card">
-  <h3>Ordering from Germany</h3>
-  <ul>
-    <li>de.aliexpress.com prices include 19 % VAT at checkout.</li>
-    <li>Many stores ship free from €10 per store. Group items by store.</li>
-    <li>Prices change daily. Totals here are a guide, not a quote.</li>
-  </ul>
-</div>
-<div class="card">
-  <h3>Buy locally (not worth it on AliExpress)</h3>
-  <ul>
-    <li><b>Case:</b> AliExpress only sells cases together with B210 clones. Use standoffs plus an acrylic plate, or the Ettus B200/B210 enclosure kit (about US$191).</li>
-    <li>Small tripod with 1/4-inch screw, M5 T-nuts and screws, power bank, measuring tape, multimeter.</li>
-    <li>Raspberry Pi 5 with official power supply (optional, for long single-band monitoring): buy from a German Raspberry Pi reseller.</li>
-  </ul>
-</div>
-
-<h2>First test after the parts arrive</h2>
-<div class="card">
-  <ol>
-    <li>Wear the wrist strap. Fit the standoffs. Put the terminators on both TX/RX ports.</li>
-    <li>Install UHD. Connect the USB 3.0 cable to a blue port on the laptop.</li>
-    <li>Run <code>uhd_find_devices</code>. It must show product B210.</li>
-    <li>Run <code>uhd_usrp_probe</code>. It must show two RX channels and "Operating over USB 3".</li>
-    <li>Measure the supply through the adapter (6 V, centre positive), then connect it.</li>
-  </ol>
-</div>
-
-<footer>Listings and variants checked on de.aliexpress.com, 4 December 2026. Not affiliated with any seller. Ettus and USRP are trademarks of their owners.</footer>
+  <section class="section" id="first">
+    <div class="sec-head"><div class="sec-icon" style="background:var(--c2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4L19 6"/></svg></div>
+      <div><h2>First test when the parts arrive</h2><p>Five steps before any measurement.</p></div></div>
+    <div class="card">
+      <ol>
+        <li>Wear the strap. Mount the B210 on the acrylic plate with standoffs. Fit both terminators.</li>
+        <li>Install UHD on the laptop. Connect the USB 3.0 cable to a blue port.</li>
+        <li>Run <code>uhd_find_devices</code>. It must show product B210.</li>
+        <li>Run <code>uhd_usrp_probe</code>. It must show two RX channels and "Operating over USB 3".</li>
+        <li>Measure the supply through the adapter (6 V, centre +), then connect it.</li>
+      </ol>
+    </div>
+  </section>
 </main>
+
+<footer>Listings and variants checked on de.aliexpress.com on 4 December 2026. Not affiliated with any seller. Ettus and USRP are trademarks of their owners. The "ordered" ticks are saved only in your own browser.</footer>
+
+<script>
+const AE = id => `https://de.aliexpress.com/item/${id}.html`;
+const CATS = [
+  { id:'receiver', name:'Receiver setup', color:'var(--c1)', desc:'Power, USB, antennas, cables and protection for the B210.', icon:'<path d="M4 18h16M6 18V8l6-4 6 4v10"/>' },
+  { id:'sources',  name:'Test signal sources', color:'var(--c2)', desc:'The four signal types of the task sheet, from legal low-power devices.', icon:'<path d="M12 20v-6m-4-4a5.7 5.7 0 0 1 8 0M5 7a10 10 0 0 1 14 0"/>' },
+  { id:'df',       name:'Direction-finding bar & tripod', color:'var(--c3)', desc:'Half-wavelength antenna bar, mounted on a tripod.', icon:'<path d="M3 8h18M7 8V3m10 5V3M12 8v13m-4 0h8"/>' },
+  { id:'imu',      name:'Accelerometer (IMU) & connection', color:'var(--c4)', desc:'BNO055 with its own ESP32, wiring and cable to the laptop.', icon:'<circle cx="12" cy="12" r="8"/><path d="M12 4v4m0 8v4M4 12h4m8 0h4"/>' },
+  { id:'bench',    name:'Thesis test bench', color:'var(--c5)', desc:'Repeatable sensitivity, power and calibration tests by cable.', icon:'<path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/>' },
+  { id:'tools',    name:'Tools', color:'var(--c6)', desc:'To build the mounts, solder the IMU pins and check the power supply.', icon:'<path d="M14 6l4 4-9 9H5v-4z"/>' },
+  { id:'optional', name:'Optional (not in the total)', color:'var(--c7)', desc:'360° array, filters, timing and extras.', icon:'<path d="M12 5v14M5 12h14"/>', optional:true },
+];
+// [cat, name, variant, why, qty, price, fromPrice, itemId, sold]
+const ITEMS = [
+  ['receiver','Vention USB 3.0 cable, A to B','USB3.0 Schwarz · 1m','B210 to laptop. USB 2.0 is too slow for two channels.',1,2.29,true,'1005002170468196','2,000+ sold'],
+  ['receiver','Power supply 6 V 3 A, EU plug, 5.5 × 2.5 mm','EU · 6V · 3A','External power for two-channel use (Ettus: 6 V, 3 A).',1,2.39,true,'1005005815301733','10,000+ sold'],
+  ['receiver','DC adapter 5.5 × 2.5 female → 5.5 × 2.1 male','5.5x2.1 to 5.5x2.5','Turns the supply plug into the B210 plug size.',1,0.39,false,'1005004609430055',''],
+  ['receiver','SMA 50 Ω terminators, 2 W, 6 GHz (2-pack)','2PCS','Close both TX/RX ports. The board cannot transmit.',1,1.99,false,'1005009195250750','1,000+ sold'],
+  ['receiver','2.4 GHz antennas 3 dBi, 10-pack','SMA Male','2 for the B210, 2 for the ESP32 sources, 6 spare.',1,12.19,false,'1005005260821498',''],
+  ['receiver','868 MHz antennas 3 dBi (2-pack)','GSM Spring antenna','LoRa and the continuous carrier.',1,1.39,false,'1005007354656390','1,000+ sold'],
+  ['receiver','433 MHz antennas 3 dBi, SMA-J (2-pack)','Spring antenna','Remote-control bursts.',1,1.29,false,'1005007341406994','500+ sold'],
+  ['receiver','RG316 cable SMA-J to SMA-J','30CM','Bar to B210. Order both together for equal length.',2,1.25,true,'1005002703888649','404 sold'],
+  ['receiver','Acrylic sheet 3 mm','200x300mm · 3mm','Base plate for the bare B210, antenna holders, IMU plate.',1,4.49,true,'1005005770599955','500+ sold'],
+  ['receiver','M3 nylon standoffs with screws','set','Holds the B210 above the plate; non-magnetic IMU mount.',1,3.59,false,'32964196843','314 sold'],
+  ['receiver','Anti-static wrist strap, wired','wired with clip','Protects the bare board from static discharge.',1,4.69,false,'1005010001412157','102 sold'],
+
+  ['sources','ESP32 DevKitC with WROOM-32U','32U Type-C','Wi-Fi/Bluetooth test signal and 2.4 GHz beacon. U.FL socket for antenna or cable.',2,3.89,true,'1005008949552110','3,000+ sold'],
+  ['sources','U.FL to SMA female pigtail 15 cm (10 pcs)','10 pieces','Connects the ESP32-32U and Heltec to SMA antennas or attenuators.',1,8.99,false,'1005008123349562',''],
+  ['sources','Heltec WiFi LoRa 32 V3','V3 863-928 Spring','LoRa sweep and continuous carrier at 868 MHz; 868 MHz beacon.',1,25.59,false,'1005006902338879','700+ sold'],
+  ['sources','433 MHz 4-button remote with receiver','4CH set','Short bursts; 433 MHz beacon.',1,3.79,false,'4000333583334','429 sold'],
+  ['sources','USB-A to USB-C cable','1m','Programs and powers the ESP32s and the Heltec.',3,2.39,true,'1005005933171661','5,000+ sold'],
+  ['sources','Power bank (Hganus)','12000mAh 22.5W','Runs a beacon or a source away from the laptop.',2,14.18,false,'1005011654108785','5,000+ sold'],
+
+  ['df','2020 aluminium profile','500MM · 1PCS 2020','The antenna bar. Holders slide to 6.1 / 17.3 / 34.5 cm.',1,3.99,false,'1005002645411058','333 sold'],
+  ['df','SMA female–female bulkhead, panel mount','single','Holds each antenna through its acrylic holder.',2,0.96,false,'1005008160115152','416 sold'],
+  ['df','2020 T-nut and screw set M3/M4/M5 (120 pcs)','120pcs','Fixes holders, IMU plate and tripod adapter to the bar.',1,6.99,false,'1005012510433198','126 sold'],
+  ['df','Light stand / tripod 160 cm','160 cm','Holds the bar at a fixed height.',1,12.29,false,'1005003663544071','45 sold'],
+  ['df','Mini ball head, 1/4″ screw','standard','Levels and rotates the bar on the stand.',1,2.45,false,'1005009710741416',''],
+  ['df','1/4″-20 to M5 conversion nut (2 pcs)','1/4-20 ↔ M5','Joins the ball head to an M5 T-nut in the bar. No drilling needed.',1,2.95,false,'1005007732371944','91 sold'],
+  ['df','Hook-and-loop cable ties (10 pcs)','20 cm','Fixes cables and the ESP32 to the bar.',1,1.69,false,'1005006864384348',''],
+
+  ['imu','GY-BNO055 9-axis IMU (accelerometer, gyroscope, compass)','1 piece','Heading and tilt of the bar; turns the measured angle into a map direction.',1,9.79,false,'1005010509774467','220 sold'],
+  ['imu','ESP32 DevKitC for the IMU','1Set-Type-C','Reads the BNO055 over I²C and sends the data to the laptop over USB.',1,3.89,true,'1005008949552110','3,000+ sold'],
+  ['imu','USB-A to USB-C cable, long','2m','Lets the bar rotate while the IMU stays connected.',1,2.39,true,'1005005933171661','5,000+ sold'],
+  ['imu','Dupont jumper wires (120 pcs)','M-M · M-F · F-F','BNO055 to ESP32 wiring.',1,5.29,false,'1005006761133489',''],
+  ['imu','Mini breadboard, 400 points','1pcs','First bench test of the IMU before mounting.',1,2.09,true,'1005010089148478',''],
+
+  ['bench','SMA attenuators 2 W, DC–6 GHz','40DB ×2 · 20DB · 10DB','Conducted tests at exact levels; protects the B210 input.',4,2.15,true,'1005007082918637','4,000+ sold'],
+  ['bench','2-way SMA power splitter','SMA to 2x SMA 0-6G','One signal into both channels by cable: phase calibration. 0–6 GHz covers 433 MHz.',1,18.99,true,'1005008751462292',''],
+  ['bench','ADF4351 signal generator 35 MHz–4.4 GHz','with OLED display','Clean carrier at any test frequency for the sensitivity sweep. Cable only.',1,44.39,false,'1005007472717995',''],
+  ['bench','RF power meter 1 MHz–8 GHz','RF-Power8000','Measures each source in dBm, so B210 readings become absolute power.',1,22.19,true,'1005001719848203',''],
+
+  ['tools','Digital multimeter ANENG SZ308','SZ308','Checks the 6 V supply and its polarity before connecting.',1,5.29,false,'1005007097120431','600+ sold'],
+  ['tools','Soldering iron set 80 W, adjustable, LCD','set with solder','Solders the header pins of the BNO055.',1,5.89,true,'1005005623832147','10,000+ sold'],
+  ['tools','HSS step drill set','4-12 / 4-20 mm','Holes in the acrylic: 6.5 mm (bulkhead), 5.5 mm (M5), 3.5 mm (M3).',1,2.29,true,'1005004451231628','5,000+ sold'],
+  ['tools','Folding hex key set, 8-in-1','metric','For the M3 and M5 screws.',1,6.19,false,'1005005516316859','10,000+ sold'],
+  ['tools','Measuring tape','5M','True distance and antenna spacing.',1,2.69,true,'1005004110853952','3,000+ sold'],
+
+  ['optional','HMC253 8-way RF switch, DC–2.5 GHz','module','"Musical chairs" 360° direction finding at 2.4 GHz.',1,15.59,false,'1005007863345171','42 sold'],
+  ['optional','RG316 SMA-J to SMA-J for the 360° array','30CM','Equal feed cables for 8 + 1 antennas.',9,1.25,true,'1005002703888649',''],
+  ['optional','LC bandpass filters','433M · 868M · 2.4G','Blocks strong mobile/LTE signals that can overload the receiver.',3,6.89,false,'1005007539598090','263 sold'],
+  ['optional','CC1101 433 MHz module with antenna','433 MHz','Programmable bursts with exact timing.',1,2.59,false,'1005013161405923','274 sold'],
+  ['optional','USB-C to USB-B 3.0 cable','1m','Only if your laptop has no USB-A port.',1,2.59,true,'1005013637532821',''],
+  ['optional','External 10 MHz GPSDO with PPS','standard','Exact time stamps via the B210 10 MHz and PPS inputs.',1,152.69,false,'1005009260895113','4 sold'],
+];
+
+const eur = v => '€' + v.toFixed(2);
+const STORE = 'b210-parts-ordered-v1';
+let ordered = new Set(JSON.parse(localStorage.getItem(STORE) || '[]'));
+const line = it => it[4] * it[5];
+const catTotal = c => ITEMS.filter(i => i[0] === c).reduce((s, i) => s + line(i), 0);
+const required = ITEMS.filter(i => !CATS.find(c => c.id === i[0]).optional);
+const grand = required.reduce((s, i) => s + line(i), 0);
+const key = (i) => ITEMS.indexOf(i);
+
+function render() {
+  const root = document.getElementById('sections');
+  root.innerHTML = CATS.map(c => {
+    const rows = ITEMS.filter(i => i[0] === c.id).map(i => {
+      const k = key(i);
+      return `<tr class="${ordered.has(k) ? 'done' : ''}" data-k="${k}">
+        <td>${c.optional ? '' : `<input type="checkbox" class="chk" aria-label="Ordered: ${i[1]}" ${ordered.has(k) ? 'checked' : ''}>`}</td>
+        <td><div class="pname">${i[1]}</div><div class="why">${i[3]}</div></td>
+        <td><span class="pill">${i[2]}</span></td>
+        <td class="num">${i[4]}</td>
+        <td class="num">${i[6] ? '<span class="from">from</span>' : ''}${eur(i[5])}</td>
+        <td class="num"><b>${eur(line(i))}</b></td>
+        <td><a class="buy" href="${AE(i[7])}" target="_blank" rel="noopener">View ↗</a>${i[8] ? `<span class="sold">${i[8]}</span>` : ''}</td>
+      </tr>`;
+    }).join('');
+    return `<section class="section" id="${c.id}">
+      <div class="sec-head">
+        <div class="sec-icon" style="background:${c.color}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${c.icon}</svg></div>
+        <div><h2>${c.name}</h2><p>${c.desc}</p></div>
+        <div class="sec-total"><b>${eur(catTotal(c.id))}</b><span>${c.optional ? 'if all added' : 'subtotal'}</span></div>
+      </div>
+      <div class="table-card"><table>
+        <thead><tr><th style="width:36px">${c.optional ? '' : '✓'}</th><th>Part</th><th>Order this variant</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Line</th><th>Link</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>
+    </section>`;
+  }).join('');
+  root.querySelectorAll('.chk').forEach(cb => cb.addEventListener('change', e => {
+    const tr = e.target.closest('tr'); const k = +tr.dataset.k;
+    e.target.checked ? ordered.add(k) : ordered.delete(k);
+    tr.classList.toggle('done', e.target.checked);
+    localStorage.setItem(STORE, JSON.stringify([...ordered]));
+    updateProgress();
+  }));
+}
+
+function summary() {
+  document.getElementById('grand').innerHTML = `€${grand.toFixed(2).split('.')[0]}<small>.${grand.toFixed(2).split('.')[1]}</small>`;
+  document.getElementById('count').textContent = required.length;
+  const req = CATS.filter(c => !c.optional);
+  document.getElementById('split').innerHTML = req.map(c => `<span style="width:${(catTotal(c.id) / grand * 100).toFixed(2)}%;background:${c.color}" title="${c.name}"></span>`).join('');
+  document.getElementById('legend').innerHTML = CATS.map(c => `<a href="#${c.id}"><span class="dot" style="background:${c.color}"></span><span class="name">${c.name}</span><span class="val">${eur(catTotal(c.id))}</span></a>`).join('');
+}
+
+function updateProgress() {
+  const done = required.filter(i => ordered.has(key(i)));
+  const sum = done.reduce((s, i) => s + line(i), 0);
+  document.getElementById('pbar').style.width = (sum / grand * 100).toFixed(1) + '%';
+  document.getElementById('ptext').textContent = done.length ? `Ordered ${done.length} of ${required.length} items · ${eur(sum)} of ${eur(grand)}` : 'Tick items as you order them.';
+}
+
+render(); summary(); updateProgress();
+</script>
 </body>
 </html>
