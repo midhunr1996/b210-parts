@@ -92,6 +92,10 @@
   .del-all b { font-size:1.02rem; }
   .del-all .x b { color:var(--c1); }
   .del-note { font-size:.78rem; color:var(--muted); margin-top:8px; }
+  .real { display:flex; align-items:center; gap:6px; margin-top:6px; font-size:.74rem; color:var(--muted); white-space:nowrap; }
+  .real input { font:inherit; font-size:.78rem; padding:3px 6px; border:1px solid #cfd6e3; border-radius:8px; background:#fff; color:var(--ink); min-height:30px; }
+  .del .conf { color:var(--ok); font-weight:650; }
+  .del.has-real .nor, .del.has-real .exp { opacity:.45; }
 
   .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
   .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
@@ -195,7 +199,7 @@
           <div><span>All parts · Normal</span><b id="allN">–</b></div>
           <div class="x"><span>All parts · Express</span><b id="allE">–</b></div>
         </div>
-        <div class="del-note" id="dnote">Estimated arrival in Landshut, Germany. Express costs extra and is not offered by every store.</div>
+        <div class="del-note" id="dnote">Estimated arrival in 84036 Landshut.</div>
       </div>
     </div>
     <div>
@@ -305,7 +309,7 @@ function render() {
         <td class="c-qty num"><span class="mlabel">Qty </span>${i[4]}<span class="mlabel"> ×</span></td>
         <td class="c-price num">${i[6] ? '<span class="from">from</span>' : ''}${eur(i[5])}</td>
         <td class="c-line num"><b>${eur(line(i))}</b></td>
-        <td class="c-del"><div class="del" data-id="${i[7]}"></div></td>
+        <td class="c-del"><div class="del" data-id="${i[7]}" data-k="${k}"></div><label class="real"><span>AliExpress date</span><input type="date" class="rdate" data-k="${k}" aria-label="Delivery date shown by AliExpress for ${i[1]}"></label></td>
         <td class="c-link"><a class="buy" href="${AE(i[7])}" target="_blank" rel="noopener">View on AliExpress ↗</a>${i[8] ? `<span class="sold">${i[8]}</span>` : ''}</td>
       </tr>`).join('');
     return `<section class="section" id="${c.id}">
@@ -315,7 +319,7 @@ function render() {
         <div class="sec-total"><b>${eur(catTotal(c.id))}</b><span>${c.optional ? 'if all added' : 'subtotal'}</span></div>
       </div>
       <div class="table-card"><table>
-        <thead><tr><th style="width:40px">${c.optional ? '' : '✓'}</th><th>Part</th><th>Order this variant</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Line</th><th>Delivery to Landshut</th><th>Link</th></tr></thead>
+        <thead><tr><th style="width:40px">${c.optional ? '' : '✓'}</th><th>Part</th><th>Order this variant</th><th class="num">Qty</th><th class="num">Price</th><th class="num">Line</th><th>Delivery to 84036 Landshut</th><th>Link</th></tr></thead>
         <tbody>${rows}</tbody>
       </table></div>
     </section>`;
@@ -348,6 +352,8 @@ function updateProgress() {
 const BULKY = new Set(['1005002645411058','1005003663544071','1005005770599955']); // 500 mm profile, light stand, acrylic sheets
 const DAYS = { small:{ n:[8,15], e:[4,8] }, bulky:{ n:[10,20], e:[6,10] } };
 const DKEY = 'b210-order-date';
+const RKEY = 'b210-real-dates-v3';
+let REAL = JSON.parse(localStorage.getItem(RKEY) || '{}');
 const todayISO = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 const fmt = d => d.toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short' });
 function extraDays(d) {
@@ -369,17 +375,22 @@ function updateDelivery() {
   document.querySelectorAll('.del').forEach(el => {
     const p = DAYS[BULKY.has(el.dataset.id) ? 'bulky' : 'small'];
     const n = range(start, p.n, ex.add), e = range(start, p.e, ex.add);
-    el.innerHTML = `<div class="nor"><b>Normal</b> ${rtxt(n)}</div><div class="exp"><b>Express</b> ${rtxt(e)}</div>`;
+    const r = REAL[el.dataset.k];
+    el.classList.toggle('has-real', !!r);
+    el.innerHTML = (r ? `<div class="conf"><b>AliExpress</b> ${fmt(new Date(r + 'T00:00'))}</div>` : '') + `<div class="nor"><b>Normal</b> ${rtxt(n)}</div><div class="exp"><b>Express</b> ${rtxt(e)}</div>`;
   });
-  required.forEach(i => {
+  let confirmed = 0;
+  ITEMS.forEach((i, k) => {
+    if (isOpt(i)) return;
     const p = DAYS[BULKY.has(i[7]) ? 'bulky' : 'small'];
-    const n = range(start, p.n, ex.add), e = range(start, p.e, ex.add);
+    let n = range(start, p.n, ex.add), e = range(start, p.e, ex.add);
+    if (REAL[k]) { const d = new Date(REAL[k] + 'T00:00'); n = [d, d]; e = [d, d]; confirmed++; }
     if (n[0] > allN[0]) allN[0] = n[0]; if (n[1] > allN[1]) allN[1] = n[1];
     if (e[0] > allE[0]) allE[0] = e[0]; if (e[1] > allE[1]) allE[1] = e[1];
   });
   document.getElementById('allN').textContent = rtxt(allN);
   document.getElementById('allE').textContent = rtxt(allE);
-  document.getElementById('dnote').textContent = `Ordered ${fmt(start)}${inp.value === todayISO() ? ' (today)' : ''} · estimated arrival in Landshut, Germany, of the last parcel${ex.why ? ' · ' + ex.why : ''}. Express costs extra and is not offered by every store. Estimates only; the date shown at checkout counts.`;
+  document.getElementById('dnote').textContent = `Ordered ${fmt(start)}${inp.value === todayISO() ? ' (today)' : ''} · arrival of the last parcel in 84036 Landshut${ex.why ? ' · ' + ex.why : ''} · ${confirmed} of ${required.length} items with a real AliExpress date. Enter the date AliExpress shows for 84036 in each row to replace the estimate. Express costs extra and is not offered by every store.`;
 }
 
 render(); summary(); updateProgress();
@@ -388,6 +399,10 @@ render(); summary(); updateProgress();
   const saved = localStorage.getItem(DKEY);
   inp.value = saved || todayISO();
   inp.addEventListener('change', () => { (inp.value && inp.value !== todayISO()) ? localStorage.setItem(DKEY, inp.value) : localStorage.removeItem(DKEY); updateDelivery(); });
+  document.querySelectorAll('.rdate').forEach(r => {
+    r.value = REAL[r.dataset.k] || '';
+    r.addEventListener('change', () => { r.value ? (REAL[r.dataset.k] = r.value) : delete REAL[r.dataset.k]; localStorage.setItem(RKEY, JSON.stringify(REAL)); updateDelivery(); });
+  });
   document.getElementById('today').addEventListener('click', () => { inp.value = todayISO(); localStorage.removeItem(DKEY); updateDelivery(); });
   updateDelivery();
 })();
