@@ -224,7 +224,7 @@ const CATS = [
   { id:'sources',  name:'Test signal sources', color:'var(--c2)', desc:'All four signal types of the task sheet from one ESP32 and one CC1101, low power and legal.', icon:'<path d="M12 20v-6m-4-4a5.7 5.7 0 0 1 8 0M5 7a10 10 0 0 1 14 0"/>' },
   { id:'mc',       name:'Musical chairs array (360°) + sub-GHz pair', color:'var(--c4)', desc:'8 antennas on a circle + 1 centre reference at 2.4 GHz. The same plate holds the 868 and 433 MHz direction pairs, so there is no separate bar.', icon:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.5"/><path d="M12 4v1m0 14v1M4 12h1m14 0h1"/>' },
   { id:'imu',      name:'Accelerometer (IMU) & connection', color:'var(--c5)', desc:'BNO055 with its own ESP32 and cable to the laptop; the ESP32 also powers the switch.', icon:'<path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="4"/>' },
-  { id:'bench',    name:'Thesis test bench', color:'var(--c7)', desc:'Cabled tests at known levels: sensitivity, false alarm rate, repeatability.', icon:'<path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/>' },
+  { id:'bench',    name:'Thesis test bench', color:'var(--c7)', desc:'Cabled tests at known levels and frequencies: sensitivity, false alarm rate, repeatability, sweep.', icon:'<path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/>' },
   { id:'tools',    name:'Tools', color:'var(--c8)', desc:'Holes in the acrylic plate.', icon:'<path d="M14 6l4 4-9 9H5v-4z"/>' },
   { id:'optional', name:'Optional (not in the total)', color:'var(--c9)', desc:'Only if the THD lab cannot lend the equipment, for outdoor localisation, a stand, or a USB-C-only laptop.', icon:'<path d="M12 5v14M5 12h14"/>', optional:true },
 ];
@@ -257,10 +257,11 @@ const ITEMS = [
   ['imu','Dupont jumper wires (120 pcs)','M-M · M-F · F-F','CC1101 (SPI), BNO055 and switch wiring. No breadboard needed.',1,5.29,false,'1005006761133489',''],
 
   ['bench','SMA attenuators 2 W, DC–6 GHz','40DB ×2 · 20DB · 10DB','Cabled tests at known levels for sensitivity, false alarm rate and repeatability. Protects the B210 input (keep it below −15 dBm). With the CC1101 power steps (−30 to +10 dBm) it reaches the noise floor.',4,2.15,true,'1005007082918637','4,000+ sold'],
+  ['bench','ADF4351 signal generator 35 MHz–4.4 GHz','with OLED display','Clean carrier and a true frequency sweep at exactly 433, 868 or 2440 MHz: sensitivity steps, the sweeping signal type, channel calibration. By cable only, always through at least 40 dB. Runs from USB 5 V (power bank or laptop); check the USB socket on the listing, a cable may not be included.',1,44.39,false,'1005007472717995',''],
+  ['bench','SMA 50 Ω terminator, 2 W, 6 GHz (2-pack)','2PCS','Closes the unused second RF output of the ADF4351 (most boards have RF+ and RF−).',1,1.99,false,'1005009195250750','1,000+ sold'],
 
   ['tools','HSS step drill set','4-12 / 4-20 mm','Holes in the acrylic: 6.5 mm (bulkhead), 3.5 mm (M3).',1,2.29,true,'1005004451231628','5,000+ sold'],
 
-  ['optional','ADF4351 signal generator 35 MHz–4.4 GHz','with OLED display','Clean carrier at any frequency. Buy only if the THD lab cannot lend a signal generator.',1,44.39,false,'1005007472717995',''],
   ['optional','RF power meter 1 MHz–8 GHz','RF-Power8000','Exact dBm of each source. Without it, power is known to about ±3 dB from the CC1101 datasheet. Buy only if the lab cannot lend a power meter or spectrum analyser for one calibration session.',1,22.19,true,'1005001719848203',''],
   ['optional','NEO-M8N GPS module with antenna','with antenna','Outdoor localisation: position of each measurement spot. Indoors, use your tape; the laptop clock gives the timestamps.',1,9.69,false,'1005005797211056','151 sold'],
   ['optional','Light stand / tripod 160 cm','160 cm','Only if no table or camera tripod: holds the plate at a fixed height.',1,12.29,false,'1005003663544071','45 sold'],
