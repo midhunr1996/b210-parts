@@ -220,49 +220,45 @@
 const AE = id => `https://de.aliexpress.com/item/${id}.html`;
 const I = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const CATS = [
-  { id:'receiver', name:'Receiver setup', color:'var(--c1)', desc:'Power, USB, antennas, 868 MHz filters and protection for the B210.', icon:'<path d="M4 18h16M6 18V8l6-4 6 4v10"/>' },
-  { id:'sources',  name:'Test signal sources', color:'var(--c2)', desc:'All four signal types of the task sheet from one ESP32 and one CC1101, low power and legal.', icon:'<path d="M12 20v-6m-4-4a5.7 5.7 0 0 1 8 0M5 7a10 10 0 0 1 14 0"/>' },
-  { id:'mc',       name:'Musical chairs array (360°) + sub-GHz pair', color:'var(--c4)', desc:'8 antennas on a circle + 1 centre reference at 2.4 GHz. The same plate holds the 868 and 433 MHz direction pairs, so there is no separate bar.', icon:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.5"/><path d="M12 4v1m0 14v1M4 12h1m14 0h1"/>' },
-  { id:'imu',      name:'Accelerometer (IMU) & connection', color:'var(--c5)', desc:'BNO055 with its own ESP32 and cable to the laptop; the ESP32 also powers the switch.', icon:'<path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="4"/>' },
-  { id:'bench',    name:'Thesis test bench', color:'var(--c7)', desc:'Known level steps for the over-the-air tests: sensitivity, false alarm rate, repeatability.', icon:'<path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/>' },
-  { id:'tools',    name:'Tools', color:'var(--c8)', desc:'Holes in the acrylic plate.', icon:'<path d="M14 6l4 4-9 9H5v-4z"/>' },
-  { id:'optional', name:'Optional (not in the total)', color:'var(--c9)', desc:'Only for a dBm reference by cable, for outdoor localisation, a stand, or a USB-C-only laptop.', icon:'<path d="M12 5v14M5 12h14"/>', optional:true },
+  { id:'must', name:'Must buy', color:'var(--c1)', desc:'Everything for all tasks of the thesis sheet, including musical chairs and the IMU, plus a few cheap spares so no single part can stop you.', icon:'<path d="M20 6L9 17l-5-5"/>' },
+  { id:'optional', name:'Optional (not in the total)', color:'var(--c9)', desc:'Not needed for the thesis tasks. Buy only for the reason given in the row.', icon:'<path d="M12 5v14M5 12h14"/>', optional:true },
 ];
 // [cat, name, variant, why, qty, price, fromPrice, itemId, sold]
 const ITEMS = [
-  ['receiver','Vention USB 3.0 cable, A to B','USB3.0 Schwarz · 1m','B210 to laptop. USB 2.0 is too slow for two channels.',1,2.29,true,'1005002170468196','2,000+ sold'],
-  ['receiver','Power supply 6 V 3 A, EU plug, 5.5 × 2.5 mm','EU · 6V · 3A','External power, needed because musical chairs uses both channels (Ettus: 6 V, 3 A). Measure ≈ 6 V, centre +, before connecting. Never 12 V.',1,2.39,true,'1005005815301733','10,000+ sold'],
-  ['receiver','DC adapter 5.5 × 2.5 female → 5.5 × 2.1 male','5.5x2.1 to 5.5x2.5','Turns the supply plug into the B210 plug size.',1,0.39,false,'1005004609430055',''],
-  ['receiver','2.4 GHz antennas 3 dBi, 10-pack','SMA Male','SMA male (pin), not RP-SMA. 9 for the musical-chairs array, 1 for the ESP32 source. No spare.',1,12.19,false,'1005005260821498',''],
-  ['receiver','868 MHz antennas 3 dBi (2-pack)','GSM Spring antenna','868 MHz direction pair: screw onto two opposite array sockets, 16 cm apart (≈ λ/2).',1,1.39,false,'1005007354656390','1,000+ sold'],
-  ['receiver','433 MHz antennas 3 dBi, SMA-J (2-pack)','Spring antenna','433 MHz direction pair: in the two corner sockets, 34.5 cm apart (λ/2).',1,1.29,false,'1005007341406994','500+ sold'],
-  ['receiver','LC bandpass filters, SMA','868M ×2','Only 868 MHz has strong neighbours (LTE 800, GSM 900). One per channel; also gives the robustness test with and without filter. 433 MHz and 2.4 GHz run unfiltered.',2,6.89,false,'1005007539598090','263 sold'],
-  ['receiver','SMA male–male adapter, 90°','SMA male to SMA male','Filter and B210 port are both SMA female; this joins them. 90° keeps the two filters apart.',2,1.29,false,'1005008267688169','500+ sold'],
-  ['receiver','Anti-static wrist strap, wired','wired with clip','Protects the bare board when you swap antennas and cables.',1,4.69,false,'1005010001412157','102 sold'],
+  ['must','Vention USB 3.0 cable, A to B','USB3.0 Schwarz · 1m','B210 to laptop. USB 2.0 is too slow for two channels.',1,2.29,true,'1005002170468196','2,000+ sold'],
+  ['must','Power supply 6 V 3 A, EU plug, 5.5 × 2.5 mm','EU · 6V · 3A','External power, needed because musical chairs uses both channels (Ettus: 6 V, 3 A). Measure ≈ 6 V, centre +, before connecting. Never 12 V.',1,2.39,true,'1005005815301733','10,000+ sold'],
+  ['must','DC adapter 5.5 × 2.5 female → 5.5 × 2.1 male','5.5x2.1 to 5.5x2.5','Turns the supply plug into the B210 plug size.',1,0.39,false,'1005004609430055',''],
+  ['must','2.4 GHz antennas 3 dBi, 10-pack','SMA Male','SMA male (pin), not RP-SMA. 9 for the musical-chairs array, 1 for the ESP32 source. No spare.',1,12.19,false,'1005005260821498',''],
+  ['must','868 MHz antennas 3 dBi (2-pack)','GSM Spring antenna','868 MHz direction pair: screw onto two opposite array sockets, 16 cm apart (≈ λ/2).',1,1.39,false,'1005007354656390','1,000+ sold'],
+  ['must','433 MHz antennas 3 dBi, SMA-J (2-pack)','Spring antenna','433 MHz direction pair: in the two corner sockets, 34.5 cm apart (λ/2).',1,1.29,false,'1005007341406994','500+ sold'],
+  ['must','LC bandpass filters, SMA','868M ×2','Only 868 MHz has strong neighbours (LTE 800, GSM 900). One per channel; also gives the robustness test with and without filter. 433 MHz and 2.4 GHz run unfiltered.',2,6.89,false,'1005007539598090','263 sold'],
+  ['must','SMA male–male adapter, 90°','SMA male to SMA male','Filter and B210 port are both SMA female; this joins them. 90° keeps the two filters apart.',2,1.29,false,'1005008267688169','500+ sold'],
+  ['must','Anti-static wrist strap, wired','wired with clip','Protects the bare board when you swap antennas and cables.',1,4.69,false,'1005010001412157','102 sold'],
 
-  ['sources','ESP32 DevKitC with WROOM-32U','32U Type-C','One board for all 2.4 GHz signals: Wi-Fi (broadband, noise-like), BLE advertising (bursts, hopping) and the Espressif RF-test single tone (narrowband). Also drives the CC1101 over SPI. Runs from your power bank and phone cable.',1,3.89,true,'1005008949552110','3,000+ sold'],
-  ['sources','U.FL to SMA female pigtail 15 cm (10 pcs)','10 pieces','ESP32-32U to its SMA antenna or to the attenuators. 1 needed, the rest are spares.',1,8.99,false,'1005008123349562',''],
-  ['sources','CC1101 433 MHz module with SMA antenna','433 MHz','Sub-GHz signals: continuous carrier, packets with exact length and repetition (bursts, also the "expected" traffic), stepped frequency sweep, 500 kBd noise-like data. The chip also tunes 779–928 MHz, so it covers 868 MHz with less power. Over the air, a continuous carrier only on 434.04–434.79 MHz or 869.70–870.00 MHz, at low power.',1,2.59,false,'1005013161405923','274 sold'],
+  ['must','ESP32 DevKitC with WROOM-32U','32U Type-C','1: test source for all 2.4 GHz signals (Wi-Fi broadband, BLE bursts, RF-test single tone) and driver of the CC1101 over SPI. 1: reads the BNO055 IMU and powers the switch (keep its Wi-Fi off). 1: spare for either.',3,3.89,true,'1005008949552110','3,000+ sold'],
+  ['must','U.FL to SMA female pigtail 15 cm (10 pcs)','10 pieces','ESP32-32U to its SMA antenna or to the attenuators. 1 needed, the rest are spares.',1,8.99,false,'1005008123349562',''],
+  ['must','CC1101 433 MHz module with SMA antenna','433 MHz','Sub-GHz signals: continuous carrier, packets with exact length and repetition (bursts, also the "expected" traffic), stepped frequency sweep, 500 kBd noise-like data. The chip also tunes 779–928 MHz, so it covers 868 MHz with less power. Second one is a spare. Over the air, a continuous carrier only on 434.04–434.79 MHz or 869.70–870.00 MHz, at low power.',2,2.59,false,'1005013161405923','274 sold'],
+  ['must','433 MHz 4-button remote with receiver','4CH set','A real, certified device: "expected" burst traffic at 433 MHz and a backup source. Check the battery (often 12 V 27A/23A); it may not be included.',1,3.79,false,'4000333583334','429 sold'],
 
-  ['mc','HMC253 8-way RF switch module, DC–2.5 GHz','module','Connects antennas 1–8 to RX2 B one at a time; switched from the B210 GPIO with timed commands. 5 V from the IMU ESP32.',1,15.59,false,'1005007863345171','42 sold'],
-  ['mc','RG316 cable SMA-J to SMA-J','30CM','8 antennas → switch, centre → RX2 A, switch → RX2 B. The same cables serve the sub-GHz pairs and the cabled tests. Order together for equal length.',10,1.25,true,'1005002703888649','404 sold'],
-  ['mc','SMA female–female bulkhead, panel mount','single','9 array sockets + 2 corner sockets for the 433 MHz pair.',11,0.96,false,'1005008160115152','416 sold'],
-  ['mc','Acrylic sheet 3 mm','300x300mm · 3mm','One plate for everything: array circle r = 8 cm, 433 MHz corner sockets, B210 underneath, IMU on top.',1,4.49,true,'1005005770599955','500+ sold'],
-  ['mc','M3 nylon standoffs with screws','set','B210 under the plate; IMU on top at the edge, away from the B210 (non-magnetic, for the compass).',1,3.59,false,'32964196843','314 sold'],
-  ['mc','Logic level converter 3.3 V ↔ 5 V, 4-channel','4CH','B210 GPIO (3.3 V) to the HMC253 control inputs. Insurance: the module page does not confirm 3.3 V logic.',1,2.25,true,'1005012491089335','448 sold'],
+  ['must','HMC253 8-way RF switch module, DC–2.5 GHz','module','Connects antennas 1–8 to RX2 B one at a time; switched from the B210 GPIO with timed commands. 5 V from the IMU ESP32.',1,15.59,false,'1005007863345171','42 sold'],
+  ['must','RG316 cable SMA-J to SMA-J','30CM','8 antennas → switch, centre → RX2 A, switch → RX2 B. The same cables serve the sub-GHz pairs and the cabled tests. Order together for equal length.',10,1.25,true,'1005002703888649','404 sold'],
+  ['must','SMA female–female bulkhead, panel mount','single','9 array sockets + 2 corner sockets for the 433 MHz pair.',11,0.96,false,'1005008160115152','416 sold'],
+  ['must','Acrylic sheet 3 mm','300x300mm · 3mm','One plate for everything: array circle r = 8 cm, 433 MHz corner sockets, B210 underneath, IMU on top.',1,4.49,true,'1005005770599955','500+ sold'],
+  ['must','M3 nylon standoffs with screws','set','B210 under the plate; IMU on top at the edge, away from the B210 (non-magnetic, for the compass).',1,3.59,false,'32964196843','314 sold'],
+  ['must','Logic level converter 3.3 V ↔ 5 V, 4-channel','4CH','B210 GPIO (3.3 V) to the HMC253 control inputs. Insurance: the module page does not confirm 3.3 V logic.',1,2.25,true,'1005012491089335','448 sold'],
 
-  ['imu','GY-BNO055 9-axis IMU (accelerometer, gyroscope, compass)','1 piece','Heading and tilt of the plate; turns the measured angle into a map bearing.',1,9.79,false,'1005010509774467','220 sold'],
-  ['imu','ESP32 DevKitC for the IMU','1Set-Type-C','Reads the BNO055 over I²C and sends heading to the laptop over USB; its 5V pin powers the switch. Keep its Wi-Fi off so it does not disturb 2.4 GHz.',1,3.89,true,'1005008949552110','3,000+ sold'],
-  ['imu','USB-A to USB-C cable, long','2m','IMU ESP32 to laptop; long enough to rotate the plate.',1,2.39,true,'1005005933171661','5,000+ sold'],
-  ['imu','Dupont jumper wires (120 pcs)','M-M · M-F · F-F','CC1101 (SPI), BNO055 and switch wiring. No breadboard needed.',1,5.29,false,'1005006761133489',''],
+  ['must','GY-BNO055 9-axis IMU (accelerometer, gyroscope, compass)','1 piece','Heading and tilt of the plate; turns the measured angle into a map bearing.',1,9.79,false,'1005010509774467','220 sold'],
+  ['must','USB-A to USB-C cable, long','2m','IMU ESP32 to laptop; long enough to rotate the plate.',1,2.39,true,'1005005933171661','5,000+ sold'],
+  ['must','Dupont jumper wires (120 pcs)','M-M · M-F · F-F','CC1101 (SPI), BNO055 and switch wiring. No breadboard needed.',1,5.29,false,'1005006761133489',''],
 
-  ['bench','SMA attenuators 2 W, DC–6 GHz','40DB ×2 · 20DB · 10DB','Over the air: between the receiving antenna and the B210 they lower the received signal in exact steps (sensitivity, false alarm rate, repeatability); between the ESP32 and its antenna they lower the transmit power. In any cabled check they protect the B210 input (keep it below −15 dBm).',4,2.15,true,'1005007082918637','4,000+ sold'],
+  ['must','SMA attenuators 2 W, DC–6 GHz','40DB ×2 · 20DB · 10DB','Over the air: between the receiving antenna and the B210 they lower the received signal in exact steps (sensitivity, false alarm rate, repeatability); between the ESP32 and its antenna they lower the transmit power. In any cabled check they protect the B210 input (keep it below −15 dBm).',4,2.15,true,'1005007082918637','4,000+ sold'],
 
-  ['tools','HSS step drill set','4-12 / 4-20 mm','Holes in the acrylic: 6.5 mm (bulkhead), 3.5 mm (M3).',1,2.29,true,'1005004451231628','5,000+ sold'],
+  ['must','HSS step drill set','4-12 / 4-20 mm','Holes in the acrylic: 6.5 mm (bulkhead), 3.5 mm (M3).',1,2.29,true,'1005004451231628','5,000+ sold'],
 
   ['optional','ADF4351 signal generator 35 MHz–4.4 GHz','with OLED display','Cable only: not a certified transmitter and has strong harmonics, so it cannot be an over-the-air test signal. Only a clean reference to check the B210 reading in dBm by cable. Runs from USB 5 V; check the USB socket, a cable may not be included.',1,44.39,false,'1005007472717995',''],
   ['optional','SMA 50 Ω terminator, 2 W, 6 GHz (2-pack)','2PCS','Only with the ADF4351: closes its unused second output (RF−).',1,1.99,false,'1005009195250750','1,000+ sold'],
   ['optional','RF power meter 1 MHz–8 GHz','RF-Power8000','Exact dBm of each source. Without it, power is known to about ±3 dB from the CC1101 datasheet. Buy only if the lab cannot lend a power meter or spectrum analyser for one calibration session.',1,22.19,true,'1005001719848203',''],
+  ['optional','2.4 GHz antennas 3 dBi, second 10-pack','SMA Male','Spares for the array. Without them the array still works with 7 antennas if one breaks.',1,12.19,false,'1005005260821498',''],
   ['optional','NEO-M8N GPS module with antenna','with antenna','Outdoor localisation: position of each measurement spot. Indoors, use your tape; the laptop clock gives the timestamps.',1,9.69,false,'1005005797211056','151 sold'],
   ['optional','Light stand / tripod 160 cm','160 cm','Only if no table or camera tripod: holds the plate at a fixed height.',1,12.29,false,'1005003663544071','45 sold'],
   ['optional','Mini ball head, 1/4″ screw','standard','Levels and rotates the plate on the stand.',1,2.45,false,'1005009710741416',''],
@@ -271,7 +267,7 @@ const ITEMS = [
 ];
 
 const eur = v => '€' + v.toFixed(2);
-const STORE = 'b210-parts-ordered-v4';
+const STORE = 'b210-parts-ordered-v5';
 let ordered = new Set(JSON.parse(localStorage.getItem(STORE) || '[]'));
 const line = it => it[4] * it[5];
 const catTotal = c => ITEMS.filter(i => i[0] === c).reduce((s, i) => s + line(i), 0);
@@ -333,7 +329,7 @@ function updateProgress() {
 const BULKY = new Set(['1005002645411058','1005003663544071','1005005770599955']); // 500 mm profile, light stand, acrylic sheets
 const DAYS = { small:{ n:[8,15], e:[4,8] }, bulky:{ n:[10,20], e:[6,10] } };
 const DKEY = 'b210-order-date';
-const RKEY = 'b210-real-dates-v4';
+const RKEY = 'b210-real-dates-v5';
 let REAL = JSON.parse(localStorage.getItem(RKEY) || '{}');
 const todayISO = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
 const fmt = d => d.toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short' });
