@@ -217,7 +217,9 @@
 <footer>Listings and variants checked on de.aliexpress.com on 4 December 2026. Not affiliated with any seller. Ettus and USRP are trademarks of their owners. The "ordered" ticks are saved only in your own browser.</footer>
 
 <script>
-const AE = id => `https://de.aliexpress.com/item/${id}.html`;
+// Phones: m.aliexpress.com/item/* is claimed by the AliExpress app (iOS universal link, Android app link), and same-tab taps open it reliably.
+const PHONE = matchMedia('(pointer: coarse)').matches;
+const AE = id => PHONE ? `https://m.aliexpress.com/item/${id}.html` : `https://de.aliexpress.com/item/${id}.html`;
 const I = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const CATS = [
   { id:'must', name:'Must buy', color:'var(--c1)', desc:'Everything for all tasks of the thesis sheet, including musical chairs and the IMU, plus a few cheap spares so no single part can stop you.', icon:'<path d="M20 6L9 17l-5-5"/>' },
@@ -287,7 +289,7 @@ function render() {
         <td class="c-price num">${i[6] ? '<span class="from">from</span>' : ''}${eur(i[5])}</td>
         <td class="c-line num"><b>${eur(line(i))}</b></td>
         <td class="c-del"><div class="del" data-id="${i[7]}" data-k="${k}"></div><label class="real"><span>AliExpress date</span><input type="date" class="rdate" data-k="${k}" aria-label="Delivery date shown by AliExpress for ${i[1]}"></label></td>
-        <td class="c-link"><a class="buy" href="${AE(i[7])}" target="_blank" rel="noopener">View on AliExpress ↗</a>${i[8] ? `<span class="sold">${i[8]}</span>` : ''}</td>
+        <td class="c-link"><a class="buy" href="${AE(i[7])}"${PHONE ? '' : ' target="_blank" rel="noopener"'}>View on AliExpress ↗</a>${i[8] ? `<span class="sold">${i[8]}</span>` : ''}</td>
       </tr>`).join('');
     return `<section class="section" id="${c.id}">
       <div class="sec-head">
